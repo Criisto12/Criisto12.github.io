@@ -26,9 +26,9 @@
     "notes": "Lanzamiento inicial de ClipVault Pro para macOS: historial ultrarrápido 100% local, memorias directas sin abrir ventana (⌃⌥1–9), cola de pegado secuencial, plantillas rápidas con variables, OCR local y bóveda privada AES-256 con Touch ID."
   },
   "llave_educativa": {
-    "version": "1.2.4",
-    "build": 27,
+    "version": "1.2.5",
+    "build": 28,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/LlaveEducativa-Android.apk",
-    "notes": "Nueva opción Reiniciar día en Panel Parental, máximo 2 intentos, apartado de Respuestas correctas/incorrectas por módulo y apertura estable de apps."
+    "notes": "Servidor oficial de actualizaciones migrado a criisto12.github.io, opción Reiniciar día en Panel Parental (sin afectar racha), máximo 2 intentos con -3.5 min al 2.º error y apartado de Respuestas y estadísticas."
   }
 }
