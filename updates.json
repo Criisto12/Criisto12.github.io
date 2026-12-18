@@ -2,10 +2,10 @@
   "publisher": "FixHub",
   "portal_url": "https://criisto12.github.io",
   "editor_pdf": {
-    "version": "0.4.5",
-    "build": 9,
+    "version": "0.4.6",
+    "build": 10,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/EditorPDF-macOS.zip",
-    "notes": "Portal oficial FixHub y buscador de actualizaciones integrado."
+    "notes": "Portal oficial FixHub y buscador de actualizaciones migrados a criisto12.github.io."
   },
   "multiscan_pro": {
     "version": "1.3.3",
