@@ -14,10 +14,10 @@
     "notes": "MultiScan PRO v1.3.2: escaneo multimarca rápido (HP, Brother, Kyocera y más), OCR buscable, recorte inteligente, modo INE 2 en 1, doble cara automático/asistido, acceso iPhone y actualizaciones directas desde el portal FixHub."
   },
   "calculadora_plus": {
-    "version": "1.0.0",
-    "build": 1,
+    "version": "1.0.1",
+    "build": 2,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-macOS.zip",
-    "notes": "Lanzamiento inicial de Calculadora+ para macOS: bóveda cifrada AES-256 con Touch ID, segundo espacio, clave maestra de recuperación, edición de notas, etiquetas y respaldos cifrados."
+    "notes": "Portal oficial FixHub y buscador de actualizaciones migrados a criisto12.github.io."
   },
   "clipvault_pro": {
     "version": "1.0.0",
