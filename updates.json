@@ -8,10 +8,10 @@
     "notes": "Portal oficial FixHub y buscador de actualizaciones integrado."
   },
   "multiscan_pro": {
-    "version": "1.3.2",
-    "build": 6,
+    "version": "1.3.3",
+    "build": 7,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MultiScanPRO-macOS.zip",
-    "notes": "MultiScan PRO v1.3.2: escaneo multimarca rápido (HP, Brother, Kyocera y más), OCR buscable, recorte inteligente, modo INE 2 en 1, doble cara automático/asistido, acceso iPhone y actualizaciones directas desde el portal FixHub."
+    "notes": "Portal oficial FixHub y buscador de actualizaciones migrados a criisto12.github.io."
   },
   "calculadora_plus": {
     "version": "1.0.1",
