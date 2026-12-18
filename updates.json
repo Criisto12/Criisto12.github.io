@@ -30,5 +30,12 @@
     "build": 28,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/LlaveEducativa-Android.apk",
     "notes": "Servidor oficial de actualizaciones migrado a criisto12.github.io, opción Reiniciar día en Panel Parental (sin afectar racha), máximo 2 intentos con -3.5 min al 2.º error y apartado de Respuestas y estadísticas."
+  },
+  "mipunto_pos": {
+    "version": "1.0.0",
+    "build": 1,
+    "download_url_mac": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-macOS.dmg",
+    "download_url_windows": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-Windows-Setup.exe",
+    "notes": "Lanzamiento oficial de MiPunto POS para macOS y Windows: punto de venta 100% local con catálogos con fotos, impresora térmica, escáner de códigos, corte de caja, clientes/fiado, mayoreo y control de cajeros."
   }
 }
