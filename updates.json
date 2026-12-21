@@ -32,10 +32,10 @@
     "notes": "Servidor oficial de actualizaciones migrado a criisto12.github.io, opción Reiniciar día en Panel Parental (sin afectar racha), máximo 2 intentos con -3.5 min al 2.º error y apartado de Respuestas y estadísticas."
   },
   "mipunto_pos": {
-    "version": "1.0.1",
-    "build": 2,
+    "version": "1.0.2",
+    "build": 3,
     "download_url_mac": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-macOS.dmg",
     "download_url_windows": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-Windows-Setup.exe",
-    "notes": "Se agregó buscador e instalador de actualizaciones en Configuración, mayoreo por porcentaje individual y masivo, artículo libre (F8) y ajuste temporal de precio con doble clic en el carrito."
+    "notes": "Se agregaron botones directos de contacto y soporte FixHub (WhatsApp con ID de Equipo prellenado, llamada directa y portal web) en la pantalla de activación."
   }
 }
