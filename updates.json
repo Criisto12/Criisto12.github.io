@@ -14,10 +14,10 @@
     "notes": "Portal oficial FixHub y buscador de actualizaciones migrados a criisto12.github.io."
   },
   "calculadora_plus": {
-    "version": "1.0.1",
-    "build": 2,
+    "version": "1.0.2",
+    "build": 3,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-macOS.zip",
-    "notes": "Portal oficial FixHub y buscador de actualizaciones migrados a criisto12.github.io."
+    "notes": "Corregidos los diálogos de exportar y restaurar respaldo cifrado (.vaultbackup) tras Touch ID y compatibilidad completa con App Sandbox."
   },
   "clipvault_pro": {
     "version": "1.0.0",
