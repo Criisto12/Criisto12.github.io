@@ -15,10 +15,10 @@
     "notes": "Portal oficial FixHub y versión disponible para macOS y Windows."
   },
   "multiscan_pro_windows": {
-    "version": "1.3.4",
-    "build": 8,
+    "version": "1.3.5",
+    "build": 9,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MultiScanPRO-Windows-Setup.exe",
-    "notes": "Nuevo motor de detección de escáneres en Windows (Bonjour con reuseAddr, WS-Discovery multicast, puertos instalados de Windows y barrido rápido TCP 9100/3911/631/8080/5357)."
+    "notes": "Soporte universal mejorado para Kyocera, HP, Brother, Canon, Epson, Ricoh y Xerox: cliente nativo Windows WIA (red y USB) + puertos Kyocera eSCL/WSD (9090/9091/9095) y WS-Discovery wsdp:Device."
   },
   "calculadora_plus": {
     "version": "1.0.5",
