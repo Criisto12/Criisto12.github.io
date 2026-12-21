@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Licencias POS" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Generador de Licencias — MiPunto POS</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e2f4d'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='220' fill='url(%23bg)'/%3E%3Crect x='132' y='132' width='760' height='760' rx='172' fill='%23ffffff'/%3E%3Cpath d='M512 204 C368 204 252 320 252 464 C252 648 512 848 512 848 C512 848 772 648 772 464 C772 320 656 204 512 204 Z' fill='%231d5bd6'/%3E%3Cpath d='M396 468 L472 544 L636 378' stroke='%23ffffff' stroke-width='64' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111b2e;
+      --card2: #162238;
+      --border: #22324f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --blue-hi: #3b82f6;
+      --green: #16a34a;
+      --green-hi: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 4px 2px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      font-size: 20px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .status-pill {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: rgba(22, 163, 74, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+    .status-pill.locked {
+      background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.35);
+    }
+    .card {
+      background: rgba(17, 27, 46, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+    .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin: 12px 0 6px; }
+    label:first-of-type { margin-top: 0; }
+    input, textarea {
+      width: 100%; border-radius: 12px; border: 1px solid #304568;
+      background: #0d1627; color: #fff; padding: 12px 13px; font-size: 16px;
+      font-family: inherit; outline: none; transition: border-color .15s;
+    }
+    input:focus, textarea:focus { border-color: var(--blue-hi); }
+    input.mono, textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+    .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 4px; }
+    .pill {
+      padding: 10px 6px; border-radius: 11px; border: 1px solid #304568;
+      background: #0d1627; color: #cbd5e1; font-size: 12.5px; font-weight: 700;
+      text-align: center; cursor: pointer; transition: all .12s;
+    }
+    .pill.active {
+      background: var(--blue); border-color: var(--blue-hi); color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .btn {
+      width: 100%; border: none; border-radius: 13px; padding: 13px 16px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .1s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; margin-top: 16px; }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-sec { background: #1e2d48; color: #e2e8f0; border: 1px solid #334a70; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .err {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.38); color: #fecaca;
+    }
+    .ok-box {
+      margin-top: 10px; padding: 11px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
+      background: rgba(22, 163, 74, 0.14); border: 1px solid rgba(34, 197, 94, 0.38); color: #bbf7d0;
+    }
+    .code-box {
+      background: #070d1a; border: 1px solid #2a3d61; border-radius: 12px;
+      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; line-height: 1.5; word-break: break-all; color: #93c5fd;
+      user-select: all; -webkit-user-select: all;
+    }
+    .meta {
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+      margin-bottom: 8px; flex-wrap: wrap; gap: 6px;
+    }
+    .meta strong { color: #fff; }
+    .hist-item {
+      padding: 11px 0; border-bottom: 1px solid #1e2d48;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .hist-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .hist-name { font-size: 13.5px; font-weight: 700; color: #fff; }
+    .hist-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: ui-monospace, Menlo, monospace; }
+    .mini-btn {
+      padding: 7px 11px; border-radius: 9px; border: 1px solid #334a70;
+      background: #1e2d48; color: #e2e8f0; font-size: 12px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .tip {
+      font-size: 12px; color: #93c5fd; background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 14px;
+      padding: 11px 13px; line-height: 1.45;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%); background: #16a34a; color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); z-index: 99;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+    .footer-actions {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 4px 2px;
+    }
+    .link-btn {
+      background: none; border: none; color: var(--muted); font-size: 12px;
+      font-weight: 600; cursor: pointer; padding: 6px;
+    }
+    .link-btn.danger { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">🔑</div>
+        <div>
+          <h1>Licencias MiPunto POS</h1>
+          <p>Panel privado del vendedor · FixHub</p>
+        </div>
+      </div>
+      <span id="statusPill" class="status-pill locked">Sin vincular</span>
+    </div>
+
+    <!-- VIEW 1: SETUP / IMPORT PRIVATE KEY -->
+    <section id="viewSetup" class="card hidden">
+      <h2>Vincula tu iPhone (solo una vez)</h2>
+      <p class="sub">
+        Esta página <strong>no guarda tu llave en internet</strong>. Para activarla en tu iPhone,
+        abre en tu Mac el archivo <strong>Vincular iPhone Generador.command</strong> y escanea el
+        código QR con la cámara de tu iPhone, o pega tu llave privada abajo.
+      </p>
+
+      <label for="keyInput">Llave privada (PEM o código de vinculación)</label>
+      <textarea id="keyInput" rows="3" class="mono" placeholder="Pega aquí tu llave privada o escanea el QR desde tu Mac..."></textarea>
+
+      <label for="setupPin">PIN opcional para proteger este generador en tu iPhone</label>
+      <input id="setupPin" type="password" inputmode="numeric" maxlength="8" placeholder="Opcional (ej. 4 dígitos) — déjalo vacío para entrar directo" />
+
+      <div id="setupErr" class="err hidden"></div>
+
+      <button id="btnLinkKey" class="btn btn-primary" type="button">Guardar llave en este iPhone</button>
+    </section>
+
+    <!-- VIEW 2: UNLOCK WITH PIN -->
+    <section id="viewUnlock" class="card hidden">
+      <h2>Desbloquear generador</h2>
+      <p class="sub">Ingresa tu PIN para desbloquear tu llave privada guardada en este iPhone.</p>
+      <label for="unlockPin">PIN de acceso</label>
+      <input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+      <div id="unlockErr" class="err hidden"></div>
+      <button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button>
+    </section>
+
+    <!-- VIEW 3: GENERATOR -->
+    <section id="viewGen" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div id="pwaTip" class="tip hidden">
+        <strong>Tip para iPhone:</strong> toca el botón <strong>Compartir</strong> (cuadro con flecha arriba) en Safari y elige <strong>"Agregar a pantalla de inicio"</strong> para abrirlo como app desde tu iPhone en cualquier lugar.
+      </div>
+
+      <form id="genForm" class="card">
+        <h2>Generar código de activación</h2>
+        <p class="sub">Puedes pegar directo el mensaje completo de WhatsApp del cliente y el ID se detecta solo.</p>
+
+        <label for="midInput">ID de Equipo del cliente *</label>
+        <input id="midInput" class="mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="MP-XXXX-XXXX-XXXX (o pega el WhatsApp)" required />
+
+        <label for="nameInput">Nombre del negocio / cliente</label>
+        <input id="nameInput" type="text" placeholder="Ej. Abarrotes La Estrella" />
+
+        <label>Vigencia de la licencia</label>
+        <div class="pills" id="validityPills">
+          <button type="button" class="pill active" data-val="permanente">Permanente</button>
+          <button type="button" class="pill" data-val="30d">30 días</button>
+          <button type="button" class="pill" data-val="365d">1 año</button>
+          <button type="button" class="pill" data-val="custom">Fecha</button>
+        </div>
+
+        <div id="customDateWrap" class="hidden" style="margin-top:10px;">
+          <label for="customDate">Fecha de vencimiento</label>
+          <input id="customDate" type="date" />
+        </div>
+
+        <div id="genErr" class="err hidden"></div>
+
+        <button type="submit" class="btn btn-primary">⚡ Generar código de activación</button>
+      </form>
+
+      <!-- RESULT CARD -->
+      <div id="resultCard" class="card hidden">
+        <div class="meta">
+          <span>Equipo: <strong id="resMid"></strong></span>
+          <span>Vigencia: <strong id="resExp"></strong></span>
+        </div>
+        <div id="resCode" class="code-box"></div>
+        <div class="row2">
+          <button id="btnCopy" type="button" class="btn btn-sec">📋 Copiar código</button>
+          <button id="btnWa" type="button" class="btn btn-green">💬 Enviar WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- LOCAL HISTORY -->
+      <div id="historyCard" class="card hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <h2 style="margin:0; font-size:15px;">Licencias emitidas en este iPhone</h2>
+          <button id="btnClearHist" type="button" class="link-btn">Limpiar</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+
+      <div class="footer-actions">
+        <button id="btnLockNow" type="button" class="link-btn hidden">🔒 Bloquear</button>
+        <button id="btnUnlink" type="button" class="link-btn danger">Desvincular llave de este dispositivo</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Copiado</div>
+
+  <script>
+    // Public Ed25519 key of MiPunto POS (safe to embed; used ONLY to verify the seller's imported private key matches!)
+    const PUBLIC_KEY_SPKI_B64 = 'MCowBQYDK2VwAyEAPhPoMr6rs+OE/Elah7mN60NT/lvlILZLgCpf3uPV+Cc=';
+    const STORAGE_KEY = 'mipunto_seller_key_v1';
+    const HISTORY_KEY = 'mipunto_seller_history_v1';
+
+    let unlockedPrivateKey = null; // CryptoKey (Ed25519)
+    let selectedValidity = 'permanente';
+    let lastGenerated = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2100);
+    }
+
+    function b64ToBytes(b64) {
+      const clean = b64.replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+      const pad = clean.length % 4 === 0 ? '' : '='.repeat(4 - (clean.length % 4));
+      const bin = atob(clean + pad);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function bytesToB64Url(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function extractPkcs8Bytes(raw) {
+      const cleaned = String(raw || '')
+        .replace(/-----BEGIN [A-Z ]+-----/g, '')
+        .replace(/-----END [A-Z ]+-----/g, '')
+        .replace(/\s+/g, '')
+        .trim();
+      if (!cleaned) throw new Error('Ingresa una llave privada válida.');
+      return b64ToBytes(cleaned);
+    }
+
+    async function importAndVerifyPrivateKey(pkcs8Bytes) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Tu navegador no soporta WebCrypto seguro (requiere HTTPS y Safari iOS 17+).');
+      }
+      let privKey;
+      try {
+        privKey = await crypto.subtle.importKey(
+          'pkcs8',
+          pkcs8Bytes,
+          { name: 'Ed25519' },
+          false,
+          ['sign']
+        );
+      } catch {
+        throw new Error('Llave inválida o tu iOS es anterior a iOS 17 (requiere Ed25519 en Safari).');
+      }
+      const pubKey = await crypto.subtle.importKey(
+        'spki',
+        b64ToBytes(PUBLIC_KEY_SPKI_B64),
+        { name: 'Ed25519' },
+        false,
+        ['verify']
+      );
+      const testData = new TextEncoder().encode('mipunto-key-check-v1');
+      const sig = await crypto.subtle.sign('Ed25519', privKey, testData);
+      const ok = await crypto.subtle.verify('Ed25519', pubKey, sig, testData);
+      if (!ok) {
+        throw new Error('Esta llave privada NO corresponde a MiPunto POS.');
+      }
+      return privKey;
+    }
+
+    async function derivePinKey(pin, saltBytes) {
+      const base = await crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(pin),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: 150000, hash: 'SHA-256' },
+        base,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function saveStoredKey(pkcs8Bytes, pin) {
+      if (pin && pin.trim().length > 0) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const aesKey = await derivePinKey(pin.trim(), salt);
+        const enc = new Uint8Array(
+          await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, pkcs8Bytes)
+        );
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            encrypted: true,
+            salt: bytesToB64Url(salt),
+            iv: bytesToB64Url(iv),
+            data: bytesToB64Url(enc),
+          })
+        );
+      } else {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            encrypted: false,
+            data: bytesToB64Url(pkcs8Bytes),
+          })
+        );
+      }
+    }
+
+    function setView(mode) {
+      $('viewSetup').classList.toggle('hidden', mode !== 'setup');
+      $('viewUnlock').classList.toggle('hidden', mode !== 'unlock');
+      $('viewGen').classList.toggle('hidden', mode !== 'gen');
+      const pill = $('statusPill');
+      if (mode === 'gen') {
+        pill.textContent = 'iPhone vinculado ✓';
+        pill.classList.remove('locked');
+        const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+        const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        $('pwaTip').classList.toggle('hidden', isStandalone || !isIos);
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        $('btnLockNow').classList.toggle('hidden', !stored.encrypted);
+        renderHistory();
+      } else if (mode === 'unlock') {
+        pill.textContent = 'Bloqueado (PIN)';
+        pill.classList.add('locked');
+      } else {
+        pill.textContent = 'Sin vincular';
+        pill.classList.add('locked');
+      }
+    }
+
+    function normalizeMachineId(raw) {
+      const str = String(raw || '').toUpperCase();
+      const match = str.match(/MP-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/);
+      if (match) return match[0];
+      return str.trim();
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      const card = $('historyCard');
+      const wrap = $('historyList');
+      if (!list.length) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      wrap.innerHTML = '';
+      for (const item of list.slice(0, 20)) {
+        const div = document.createElement('div');
+        div.className = 'hist-item';
+        const left = document.createElement('div');
+        left.style.minWidth = '0';
+        const n = document.createElement('div');
+        n.className = 'hist-name';
+        n.textContent = item.name || 'Cliente MiPunto POS';
+        const s = document.createElement('div');
+        s.className = 'hist-sub';
+        s.textContent = `${item.mid} · ${item.exp ? 'Hasta ' + item.exp : 'Permanente'}`;
+        left.appendChild(n);
+        left.appendChild(s);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mini-btn';
+        btn.textContent = 'Copiar';
+        btn.onclick = async () => {
+          await copyText(item.code);
+          showToast('Código copiado');
+        };
+        div.appendChild(left);
+        div.appendChild(btn);
+        wrap.appendChild(div);
+      }
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    }
+
+    // Event Listeners
+    $('midInput').addEventListener('input', (e) => {
+      const val = e.target.value;
+      const match = val.toUpperCase().match(/MP-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/);
+      if (match && val.length > 20) {
+        e.target.value = match[0];
+        showToast('ID detectado: ' + match[0]);
+      }
+    });
+
+    $('validityPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      selectedValidity = btn.dataset.val;
+      for (const b of document.querySelectorAll('#validityPills .pill')) {
+        b.classList.toggle('active', b === btn);
+      }
+      $('customDateWrap').classList.toggle('hidden', selectedValidity !== 'custom');
+    });
+
+    $('btnLinkKey').addEventListener('click', async () => {
+      const errEl = $('setupErr');
+      errEl.classList.add('hidden');
+      try {
+        const pkcs8 = extractPkcs8Bytes($('keyInput').value);
+        unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
+        await saveStoredKey(pkcs8, $('setupPin').value);
+        $('keyInput').value = '';
+        $('setupPin').value = '';
+        setView('gen');
+        showToast('¡iPhone vinculado correctamente!');
+      } catch (err) {
+        errEl.textContent = err.message || 'No se pudo vincular la llave.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    $('btnUnlock').addEventListener('click', async () => {
+      const errEl = $('unlockErr');
+      errEl.classList.add('hidden');
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const aesKey = await derivePinKey($('unlockPin').value.trim(), b64ToBytes(stored.salt));
+        const dec = new Uint8Array(
+          await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: b64ToBytes(stored.iv) },
+            aesKey,
+            b64ToBytes(stored.data)
+          )
+        );
+        unlockedPrivateKey = await importAndVerifyPrivateKey(dec);
+        $('unlockPin').value = '';
+        setView('gen');
+      } catch {
+        errEl.textContent = 'PIN incorrecto. Intenta de nuevo.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    $('genForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = $('genErr');
+      errEl.classList.add('hidden');
+      try {
+        if (!unlockedPrivateKey) throw new Error('Sesión bloqueada.');
+        const mid = normalizeMachineId($('midInput').value);
+        if (!mid || mid.length < 3) {
+          throw new Error('Ingresa un ID de Equipo válido (ej. MP-81BE-EDE1-5B36).');
+        }
+        const name = $('nameInput').value.trim() || 'Cliente MiPunto POS';
+        const iat = new Date().toISOString().slice(0, 10);
+        let exp = null;
+        if (selectedValidity === '30d') {
+          const d = new Date(); d.setDate(d.getDate() + 30);
+          exp = d.toISOString().slice(0, 10);
+        } else if (selectedValidity === '365d') {
+          const d = new Date(); d.setDate(d.getDate() + 365);
+          exp = d.toISOString().slice(0, 10);
+        } else if (selectedValidity === 'custom') {
+          exp = $('customDate').value || null;
+          if (!exp) throw new Error('Selecciona una fecha de vencimiento.');
+        }
+
+        const payload = { v: 1, mid, name, exp, iat };
+        const payloadBytes = new TextEncoder().encode(JSON.stringify(payload));
+        const payloadB64 = bytesToB64Url(payloadBytes);
+        const sigBuf = await crypto.subtle.sign(
+          'Ed25519',
+          unlockedPrivateKey,
+          new TextEncoder().encode(payloadB64)
+        );
+        const sigB64 = bytesToB64Url(new Uint8Array(sigBuf));
+        const code = `MPOS-${payloadB64}.${sigB64}`;
+
+        lastGenerated = { mid, name, exp, code };
+        $('resMid').textContent = mid;
+        $('resExp').textContent = exp ? `Hasta ${exp}` : 'Permanente';
+        $('resCode').textContent = code;
+        $('resultCard').classList.remove('hidden');
+
+        const hist = loadHistory();
+        hist.unshift({ mid, name, exp, code, at: new Date().toISOString() });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 50)));
+        renderHistory();
+        showToast('Código generado ✓');
+      } catch (err) {
+        errEl.textContent = err.message || 'Error al generar el código.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    $('btnCopy').addEventListener('click', async () => {
+      if (!lastGenerated) return;
+      await copyText(lastGenerated.code);
+      showToast('Código copiado al portapapeles');
+    });
+
+    $('btnWa').addEventListener('click', () => {
+      if (!lastGenerated) return;
+      const msg =
+        `¡Hola! Aquí tienes tu código de activación de *MiPunto POS* para el equipo *${lastGenerated.mid}*:\n\n` +
+        `${lastGenerated.code}\n\n` +
+        `Solo cópialo completo y pégalo en la pantalla de activación de MiPunto POS.`;
+      window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    });
+
+    $('btnClearHist').addEventListener('click', () => {
+      if (!confirm('¿Borrar el historial de códigos emitidos en este iPhone?')) return;
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+    });
+
+    $('btnLockNow').addEventListener('click', () => {
+      unlockedPrivateKey = null;
+      setView('unlock');
+    });
+
+    $('btnUnlink').addEventListener('click', () => {
+      if (!confirm('¿Eliminar la llave privada guardada en este iPhone? Tendrás que escanear el QR desde tu Mac para volver a vincularlo.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      unlockedPrivateKey = null;
+      $('resultCard').classList.add('hidden');
+      setView('setup');
+      showToast('Llave eliminada de este dispositivo');
+    });
+
+    // Startup: check URL fragment #k=... (never sent to server!) or localStorage
+    (async function init() {
+      try {
+        if (location.hash && location.hash.startsWith('#k=')) {
+          const rawKey = decodeURIComponent(location.hash.slice(3));
+          // Wipe hash from URL immediately so it never stays in Safari history
+          history.replaceState(null, '', location.pathname);
+          const pkcs8 = extractPkcs8Bytes(rawKey);
+          unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
+          await saveStoredKey(pkcs8, '');
+          setView('gen');
+          showToast('¡iPhone vinculado con éxito!');
+          return;
+        }
+      } catch (err) {
+        $('setupErr').textContent = err.message || 'El QR de vinculación no es válido.';
+        $('setupErr').classList.remove('hidden');
+        setView('setup');
+        return;
+      }
+
+      const rawStored = localStorage.getItem(STORAGE_KEY);
+      if (!rawStored) {
+        setView('setup');
+        return;
+      }
+      try {
+        const stored = JSON.parse(rawStored);
+        if (stored.encrypted) {
+          setView('unlock');
+        } else {
+          unlockedPrivateKey = await importAndVerifyPrivateKey(b64ToBytes(stored.data));
+          setView('gen');
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+        setView('setup');
+      }
+    })();
+  </script>
+</body>
+</html>
