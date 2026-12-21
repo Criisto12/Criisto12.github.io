@@ -14,10 +14,10 @@
     "notes": "Portal oficial FixHub y buscador de actualizaciones migrados a criisto12.github.io."
   },
   "calculadora_plus": {
-    "version": "1.0.4",
-    "build": 5,
+    "version": "1.0.5",
+    "build": 6,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-macOS.zip",
-    "notes": "Exportación directa de respaldo cifrado (.vaultbackup) y clave maestra a Descargas con apertura automática en Finder, y restauración con selector nativo."
+    "notes": "Nueva ventana dedicada para restaurar respaldos (.vaultbackup) directamente desde Descargas o arrastrando desde cualquier carpeta."
   },
   "clipvault_pro": {
     "version": "1.0.0",
