@@ -11,7 +11,14 @@
     "version": "1.3.3",
     "build": 7,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MultiScanPRO-macOS.zip",
-    "notes": "Portal oficial FixHub y buscador de actualizaciones migrados a criisto12.github.io."
+    "download_url_windows": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MultiScanPRO-Windows-Setup.exe",
+    "notes": "Portal oficial FixHub y versión disponible para macOS y Windows."
+  },
+  "multiscan_pro_windows": {
+    "version": "1.3.3",
+    "build": 7,
+    "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MultiScanPRO-Windows-Setup.exe",
+    "notes": "Lanzamiento inicial de MultiScan PRO para Windows (eSCL y WS-Scan, OCR buscable, doble cara, recorte inteligente, INE 2 en 1 y acceso QR desde celular)."
   },
   "calculadora_plus": {
     "version": "1.0.5",
