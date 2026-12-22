@@ -203,7 +203,10 @@
     <!-- VIEW 3: GENERATOR -->
     <section id="viewGen" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
       <div id="pwaTip" class="tip hidden">
-        <strong>Tip para iPhone:</strong> toca el botón <strong>Compartir</strong> (cuadro con flecha arriba) en Safari y elige <strong>"Agregar a pantalla de inicio"</strong> para abrirlo como app desde tu iPhone en cualquier lugar.
+        <strong>¿La agregaste a tu pantalla de inicio?</strong> iOS separa la memoria de Safari y la de la app de inicio. Toca el botón de abajo, abre el ícono <strong>Licencias POS</strong> de tu inicio, pégala y guarda (solo una vez):
+        <button id="btnCopyKeyForPwa" type="button" class="btn btn-sec" style="margin-top:9px; padding:10px 12px; font-size:13px;">
+          📋 Copiar llave para App de Inicio
+        </button>
       </div>
 
       <form id="genForm" class="card">
@@ -272,6 +275,7 @@
     const HISTORY_KEY = 'mipunto_seller_history_v1';
 
     let unlockedPrivateKey = null; // CryptoKey (Ed25519)
+    let unlockedRawKeyB64 = null;
     let selectedValidity = 'permanente';
     let lastGenerated = null;
 
@@ -300,7 +304,10 @@
     }
 
     function extractPkcs8Bytes(raw) {
-      const cleaned = String(raw || '')
+      let str = String(raw || '').trim();
+      const hashIdx = str.indexOf('#k=');
+      if (hashIdx >= 0) str = decodeURIComponent(str.slice(hashIdx + 3));
+      const cleaned = str
         .replace(/-----BEGIN [A-Z ]+-----/g, '')
         .replace(/-----END [A-Z ]+-----/g, '')
         .replace(/\s+/g, '')
@@ -500,6 +507,7 @@
       try {
         const pkcs8 = extractPkcs8Bytes($('keyInput').value);
         unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
+        unlockedRawKeyB64 = bytesToB64Url(pkcs8);
         await saveStoredKey(pkcs8, $('setupPin').value);
         $('keyInput').value = '';
         $('setupPin').value = '';
@@ -525,6 +533,7 @@
           )
         );
         unlockedPrivateKey = await importAndVerifyPrivateKey(dec);
+        unlockedRawKeyB64 = bytesToB64Url(dec);
         $('unlockPin').value = '';
         setView('gen');
       } catch {
@@ -585,6 +594,12 @@
       }
     });
 
+    $('btnCopyKeyForPwa').addEventListener('click', async () => {
+      if (!unlockedRawKeyB64) return;
+      await copyText(unlockedRawKeyB64);
+      showToast('Llave copiada — pégala en la App de Inicio');
+    });
+
     $('btnCopy').addEventListener('click', async () => {
       if (!lastGenerated) return;
       await copyText(lastGenerated.code);
@@ -629,6 +644,7 @@
           history.replaceState(null, '', location.pathname);
           const pkcs8 = extractPkcs8Bytes(rawKey);
           unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
+          unlockedRawKeyB64 = bytesToB64Url(pkcs8);
           await saveStoredKey(pkcs8, '');
           setView('gen');
           showToast('¡iPhone vinculado con éxito!');
@@ -651,7 +667,9 @@
         if (stored.encrypted) {
           setView('unlock');
         } else {
-          unlockedPrivateKey = await importAndVerifyPrivateKey(b64ToBytes(stored.data));
+          const bytes = b64ToBytes(stored.data);
+          unlockedPrivateKey = await importAndVerifyPrivateKey(bytes);
+          unlockedRawKeyB64 = bytesToB64Url(bytes);
           setView('gen');
         }
       } catch {
