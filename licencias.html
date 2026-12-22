@@ -71,7 +71,7 @@
     /* Setup / Unlock wrapper */
     .pad-x { padding: 0 15px; }
 
-    /* Horizontal swipeable pages viewport */
+    /* Horizontal swipeable pages viewport (4 pages) */
     .pages-viewport {
       width: 100%;
       overflow: hidden;
@@ -79,7 +79,7 @@
     }
     .pages-track {
       display: flex;
-      width: 300%;
+      width: 400%;
       will-change: transform;
       transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
     }
@@ -87,7 +87,7 @@
       transition: none;
     }
     .page-pane {
-      width: 33.333333%;
+      width: 25%;
       flex-shrink: 0;
       padding: 0 15px;
       display: flex;
@@ -109,12 +109,12 @@
     .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.45; }
     label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin: 12px 0 6px; }
     label:first-of-type { margin-top: 0; }
-    input, textarea {
+    input, textarea, select {
       width: 100%; border-radius: 13px; border: 1px solid #2b4063;
       background: #0c1526; color: #fff; padding: 11px 13px; font-size: 16px;
       font-family: inherit; outline: none; transition: border-color .15s;
     }
-    input:focus, textarea:focus { border-color: var(--blue-hi); }
+    input:focus, textarea:focus, select:focus { border-color: var(--blue-hi); }
     input.mono, textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
 
     .input-icon-wrap { position: relative; flex: 1; }
@@ -124,7 +124,14 @@
     }
     .input-icon-wrap input { padding-left: 36px; }
 
-    .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 4px; }
+    .pills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 4px; }
+    .pills .pill { grid-column: span 2; }
+    .pills .pill.wide { grid-column: span 3; }
+    .sub-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .custom-box {
+      margin-top: 10px; padding: 12px; border-radius: 14px;
+      background: rgba(12, 21, 38, 0.7); border: 1px solid rgba(51, 74, 112, 0.55);
+    }
     .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
     .pill {
@@ -256,7 +263,7 @@
       pointer-events: auto;
       position: relative;
       width: 100%;
-      max-width: 340px;
+      max-width: 376px;
       padding: 5px;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(15, 23, 42, 0.26) 100%);
@@ -269,7 +276,7 @@
         inset 0 1px 1px rgba(255, 255, 255, 0.36),
         inset 0 -1px 1px rgba(255, 255, 255, 0.08);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
       touch-action: pan-y;
     }
@@ -279,7 +286,7 @@
     .tab-indicator {
       position: absolute;
       top: 5px; left: 5px; bottom: 5px;
-      width: calc((100% - 10px) / 3);
+      width: calc((100% - 10px) / 4);
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(147, 197, 253, 0.14) 100%);
       border: 1px solid rgba(255, 255, 255, 0.36);
@@ -329,8 +336,68 @@
       width: 100%; max-width: 500px; background: #111b2e;
       border: 1px solid rgba(71, 102, 152, 0.5); border-radius: 24px; padding: 20px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .modal-sheet h3 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+
+    /* Receipts / License History */
+    .stats-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rec-actions {
+      display: grid; grid-template-columns: 1.4fr 1fr 0.9fr; gap: 6px;
+      padding-top: 10px; border-top: 1px solid rgba(51, 74, 112, 0.38);
+    }
+    .rec-amount {
+      font-size: 14px; font-weight: 800; color: #86efac;
+      white-space: nowrap; text-align: right;
+    }
+    .rec-amount.empty { color: #64748b; font-size: 12px; font-weight: 600; }
+    .rec-folio {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: #94a3b8; font-weight: 700;
+    }
+    .rec-paper {
+      background: #ffffff; color: #0f172a; border-radius: 18px; padding: 16px;
+      margin-top: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      border: 1px solid #e2e8f0;
+    }
+    .rec-paper-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px dashed #cbd5e1;
+    }
+    .rec-paper-brand { display: flex; align-items: center; gap: 9px; }
+    .rec-paper-brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .rec-paper-brand strong { display: block; font-size: 14px; color: #0f172a; }
+    .rec-paper-brand span { display: block; font-size: 11px; color: #64748b; }
+    .rec-paid-tag {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+      padding: 4px 9px; border-radius: 999px;
+      background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+    }
+    .rec-paper-total {
+      margin: 12px 0; padding: 12px; border-radius: 12px;
+      background: #f8fafc; border: 1px solid #e2e8f0; text-align: center;
+    }
+    .rec-paper-total small { display: block; font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .rec-paper-total strong { display: block; font-size: 24px; font-weight: 900; color: #0f172a; margin-top: 2px; }
+    .rec-paper-rows { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .rec-paper-row { display: flex; justify-content: space-between; gap: 10px; }
+    .rec-paper-row span { color: #64748b; }
+    .rec-paper-row strong { color: #0f172a; text-align: right; word-break: break-word; }
+    .rec-paper-code {
+      margin-top: 10px; padding: 9px 10px; border-radius: 10px;
+      background: #f1f5f9; border: 1px solid #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px; color: #1e3a8a; word-break: break-all; line-height: 1.4;
+    }
+    .rec-paper-foot {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
+      text-align: center; font-size: 10.5px; color: #64748b; line-height: 1.4;
+    }
+    .check-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 12px;
+      font-size: 12.5px; color: #cbd5e1; font-weight: 600; cursor: pointer;
+    }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: #2563eb; }
 
     .toast {
       position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
@@ -428,9 +495,10 @@
             <label>Vigencia de la licencia</label>
             <div class="pills" id="validityPills">
               <button type="button" class="pill active" data-val="permanente">Permanente</button>
-              <button type="button" class="pill" data-val="30d">+30 días</button>
-              <button type="button" class="pill" data-val="365d">+1 año</button>
-              <button type="button" class="pill" data-val="custom">Fecha</button>
+              <button type="button" class="pill" data-val="6m">6 meses</button>
+              <button type="button" class="pill" data-val="3m">3 meses</button>
+              <button type="button" class="pill wide" data-val="1m">1 mes</button>
+              <button type="button" class="pill wide" data-val="custom">Personalizado</button>
             </div>
 
             <div id="renewBanner" class="renew-banner hidden">
@@ -442,11 +510,38 @@
               </button>
             </div>
 
+            <div id="customDateWrap" class="custom-box hidden">
+              <div class="sub-pills" id="customModePills">
+                <button type="button" class="pill active" data-cmode="days">Por días</button>
+                <button type="button" class="pill" data-cmode="date">Fecha límite</button>
+              </div>
+              <div id="customDaysField">
+                <label for="customDaysInput" style="margin-top:0;">Cantidad de días</label>
+                <input id="customDaysInput" type="number" inputmode="numeric" min="1" max="3650" placeholder="Ej. 15, 45, 90..." value="15" />
+              </div>
+              <div id="customDateField" class="hidden">
+                <label for="customDate" style="margin-top:0;">Fecha límite de vencimiento</label>
+                <input id="customDate" type="date" />
+              </div>
+            </div>
+
             <div id="expPreview" class="exp-preview hidden"></div>
 
-            <div id="customDateWrap" class="hidden" style="margin-top:10px;">
-              <label for="customDate">Fecha de vencimiento</label>
-              <input id="customDate" type="date" />
+            <div class="row2" style="margin-top:12px;">
+              <div>
+                <label for="amountInput" style="margin-top:0;">Monto ($ MXN, opcional)</label>
+                <input id="amountInput" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ej. 500" />
+              </div>
+              <div>
+                <label for="payMethodInput" style="margin-top:0;">Método de pago</label>
+                <select id="payMethodInput">
+                  <option value="Transferencia">Transferencia</option>
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Tarjeta">Tarjeta</option>
+                  <option value="Depósito">Depósito</option>
+                  <option value="Cortesía">Cortesía</option>
+                </select>
+              </div>
             </div>
 
             <div id="genErr" class="err hidden"></div>
@@ -473,6 +568,10 @@
                 WhatsApp
               </button>
             </div>
+            <button id="btnOpenLastReceipt" type="button" class="btn btn-sec" style="margin-top:9px; border-color:rgba(59,130,246,0.45); color:#93c5fd;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+              Generar recibo de esta licencia
+            </button>
           </div>
         </section>
 
@@ -516,7 +615,30 @@
           <div id="devicesList" style="display:flex; flex-direction:column; gap:10px;"></div>
         </section>
 
-        <!-- PAGE 2: AJUSTES -->
+        <!-- PAGE 2: LICENCIAS GENERADAS Y RECIBOS -->
+        <section class="page-pane">
+          <div class="stats-row-2">
+            <div class="stat-box">
+              <div id="recStatCount" class="stat-num">0</div>
+              <div class="stat-lbl">Licencias emitidas</div>
+            </div>
+            <div class="stat-box">
+              <div id="recStatTotal" class="stat-num" style="color:#86efac;">$0</div>
+              <div class="stat-lbl">Total cobrado</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+            <div class="input-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="recSearch" type="search" placeholder="Buscar por cliente, folio, ID o plan..." />
+            </div>
+          </div>
+
+          <div id="receiptsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </section>
+
+        <!-- PAGE 3: AJUSTES -->
         <section class="page-pane">
           <div class="card">
             <h2>
@@ -612,6 +734,10 @@
         <span id="tabDevBadge" class="tab-badge hidden">0</span>
       </button>
       <button type="button" class="tab-btn" data-tab="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+        <span>Licencias</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="3">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
         <span>Ajustes</span>
       </button>
@@ -634,14 +760,106 @@
     </div>
   </div>
 
+  <!-- RECEIPT GENERATOR MODAL -->
+  <div id="receiptModal" class="modal-bg hidden">
+    <div class="modal-sheet">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px;">
+        <h3>Recibo de licencia</h3>
+        <button id="btnCloseReceipt" type="button" class="renew-close" style="color:#94a3b8;" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="recModalSub" class="sub" style="margin-bottom:10px;"></p>
+
+      <label for="recClientInput">Cliente / Negocio</label>
+      <input id="recClientInput" type="text" placeholder="Nombre del cliente o negocio" />
+
+      <div class="row2" style="margin-top:10px;">
+        <div>
+          <label for="recAmountInput" style="margin-top:0;">Cantidad ($ MXN)</label>
+          <input id="recAmountInput" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" />
+        </div>
+        <div>
+          <label for="recMethodInput" style="margin-top:0;">Método de pago</label>
+          <select id="recMethodInput">
+            <option value="Transferencia">Transferencia</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Depósito">Depósito</option>
+            <option value="Cortesía">Cortesía</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="recConceptInput">Concepto</label>
+      <input id="recConceptInput" type="text" placeholder="Licencia MiPunto POS" />
+
+      <label for="recNoteInput">Nota / Garantía (opcional)</label>
+      <input id="recNoteInput" type="text" placeholder="Ej. Incluye soporte y actualizaciones" />
+
+      <label class="check-row">
+        <input id="recIncludeCode" type="checkbox" checked />
+        Incluir código de activación en el recibo
+      </label>
+
+      <!-- LIVE RECEIPT PREVIEW -->
+      <div class="rec-paper" id="recPaperPreview">
+        <div class="rec-paper-head">
+          <div class="rec-paper-brand">
+            <img src="licencias-icon-180.png?v=2" alt="MiPunto POS" />
+            <div>
+              <strong>MiPunto POS · FixHub</strong>
+              <span id="prevFolioDate">REC-000000</span>
+            </div>
+          </div>
+          <span class="rec-paid-tag" id="prevPaidTag">PAGADO</span>
+        </div>
+        <div class="rec-paper-total">
+          <small id="prevMethodLabel">Total pagado · Transferencia</small>
+          <strong id="prevAmount">$0.00 MXN</strong>
+        </div>
+        <div class="rec-paper-rows">
+          <div class="rec-paper-row"><span>Cliente</span><strong id="prevClient">—</strong></div>
+          <div class="rec-paper-row"><span>ID de equipo</span><strong id="prevMid" style="font-family:ui-monospace,Menlo,monospace;">—</strong></div>
+          <div class="rec-paper-row"><span>Concepto</span><strong id="prevConcept">—</strong></div>
+          <div class="rec-paper-row"><span>Plan</span><strong id="prevPlan">—</strong></div>
+          <div class="rec-paper-row"><span>Vigencia</span><strong id="prevExp">—</strong></div>
+          <div class="rec-paper-row hidden" id="prevNoteRow"><span>Nota</span><strong id="prevNote"></strong></div>
+        </div>
+        <div class="rec-paper-code" id="prevCodeBox"></div>
+        <div class="rec-paper-foot">
+          FixHub · Soporte Técnico MiPunto POS<br />
+          WhatsApp: 351 174 31 38 · criisto12.github.io
+        </div>
+      </div>
+
+      <div class="row2" style="margin-top:14px;">
+        <button id="btnShareReceiptImg" type="button" class="btn btn-primary" style="margin-top:0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+          Imagen PNG
+        </button>
+        <button id="btnShareReceiptWa" type="button" class="btn btn-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </button>
+      </div>
+      <button id="btnSaveReceiptOnly" type="button" class="btn btn-sec" style="margin-top:9px;">
+        Guardar datos del recibo
+      </button>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Listo</div>
 
   <script>
     const PUBLIC_KEY_SPKI_B64 = 'MCowBQYDK2VwAyEAPhPoMr6rs+OE/Elah7mN60NT/lvlILZLgCpf3uPV+Cc=';
     const STORAGE_KEY = 'mipunto_seller_key_v1';
     const DEVICES_KEY = 'mipunto_seller_devices_v2';
+    const RECEIPTS_KEY = 'mipunto_seller_receipts_v1';
     const LEGACY_HISTORY_KEY = 'mipunto_seller_history_v1';
     const GIST_FILENAME = 'mipunto-equipos.json';
+    const GIST_RECEIPTS_FILENAME = 'mipunto-recibos.json';
+    const TOTAL_TABS = 4;
 
     const ICONS = {
       copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
@@ -649,17 +867,20 @@
       edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
       renew: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
       trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+      receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>',
     };
 
     let unlockedPrivateKey = null;
     let unlockedRawKeyB64 = null;
     let unlockedSync = null;
     let selectedValidity = 'permanente';
+    let customMode = 'days'; // 'days' | 'date'
     let renewingFromExp = null; // YYYY-MM-DD when renewing an active timed device
     let lastGenerated = null;
-    let activeTabIndex = 0; // 0 = Generar, 1 = Equipos, 2 = Ajustes
+    let activeTabIndex = 0; // 0 = Generar, 1 = Equipos, 2 = Licencias, 3 = Ajustes
     let deviceFilter = 'all';
     let editingDeviceId = null;
+    let activeReceiptId = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -683,13 +904,47 @@
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     }
 
+    function addMonthsToIso(baseIso, months) {
+      const d = baseIso ? new Date(baseIso + 'T12:00:00') : new Date();
+      const origDay = d.getDate();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + months);
+      const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(origDay, lastDay));
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function getSelectedPlanLabel() {
+      if (selectedValidity === 'permanente') return 'Permanente';
+      if (selectedValidity === '6m') return '6 meses';
+      if (selectedValidity === '3m') return '3 meses';
+      if (selectedValidity === '1m') return '1 mes';
+      if (selectedValidity === 'custom') {
+        if (customMode === 'days') {
+          const days = parseInt($('customDaysInput').value, 10);
+          return Number.isFinite(days) && days > 0 ? `${days} día${days === 1 ? '' : 's'}` : 'Personalizado';
+        }
+        return 'Fecha personalizada';
+      }
+      return 'Licencia';
+    }
+
     function computeTargetExpiration() {
       const today = todayIso();
       const activeBase = renewingFromExp && renewingFromExp > today ? renewingFromExp : null;
       if (selectedValidity === 'permanente') return null;
-      if (selectedValidity === '30d') return addDaysToIso(activeBase, 30);
-      if (selectedValidity === '365d') return addDaysToIso(activeBase, 365);
-      if (selectedValidity === 'custom') return $('customDate').value || null;
+      if (selectedValidity === '6m') return addMonthsToIso(activeBase, 6);
+      if (selectedValidity === '3m') return addMonthsToIso(activeBase, 3);
+      if (selectedValidity === '1m') return addMonthsToIso(activeBase, 1);
+      if (selectedValidity === 'custom') {
+        if (customMode === 'days') {
+          const days = parseInt($('customDaysInput').value, 10);
+          if (!Number.isFinite(days) || days < 1) return null;
+          return addDaysToIso(activeBase, days);
+        }
+        return $('customDate').value || null;
+      }
       return null;
     }
 
@@ -702,9 +957,10 @@
       }
 
       const previewEl = $('expPreview');
-      if (selectedValidity === '30d' || selectedValidity === '365d') {
-        const nextExp = computeTargetExpiration();
-        previewEl.textContent = hasActiveBase
+      const nextExp = computeTargetExpiration();
+      if (selectedValidity !== 'permanente' && nextExp) {
+        const stacks = hasActiveBase && !(selectedValidity === 'custom' && customMode === 'date');
+        previewEl.textContent = stacks
           ? `Nueva vigencia acumulada: hasta ${nextExp}`
           : `Vigencia calculada: hasta ${nextExp}`;
         previewEl.classList.remove('hidden');
@@ -868,10 +1124,21 @@
           saveDevices(normalized);
           renderDevices();
         }
+        const recContent = data?.files?.[GIST_RECEIPTS_FILENAME]?.content;
+        if (recContent) {
+          const remoteRecs = JSON.parse(recContent);
+          if (Array.isArray(remoteRecs)) {
+            saveReceipts(remoteRecs);
+            renderReceipts();
+          }
+        } else {
+          seedReceiptsFromDevicesIfEmpty();
+          renderReceipts();
+        }
         if (statusEl) {
           statusEl.textContent = 'Sincronizado · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
         }
-        if (!silent) showToast('Equipos sincronizados');
+        if (!silent) showToast('Equipos y recibos sincronizados');
         return true;
       } catch {
         if (statusEl) statusEl.textContent = 'Sin conexión (usando copia local)';
@@ -882,9 +1149,17 @@
       }
     }
 
-    async function pushToGist(list) {
+    async function pushToGist(devicesList, receiptsList = null) {
       if (!unlockedSync?.gistId || !unlockedSync?.token) return false;
       const statusEl = $('syncStatusLine');
+      const files = {};
+      if (Array.isArray(devicesList)) {
+        files[GIST_FILENAME] = { content: JSON.stringify(devicesList, null, 2) };
+      }
+      if (Array.isArray(receiptsList)) {
+        files[GIST_RECEIPTS_FILENAME] = { content: JSON.stringify(receiptsList, null, 2) };
+      }
+      if (Object.keys(files).length === 0) return false;
       try {
         const res = await fetch(`https://api.github.com/gists/${unlockedSync.gistId}`, {
           method: 'PATCH',
@@ -893,13 +1168,7 @@
             Accept: 'application/vnd.github+json',
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            files: {
-              [GIST_FILENAME]: {
-                content: JSON.stringify(list, null, 2),
-              },
-            },
-          }),
+          body: JSON.stringify({ files }),
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (statusEl) {
@@ -1104,11 +1373,10 @@
           $('noteInput').value = dev.note || '';
           const today = todayIso();
           renewingFromExp = dev.exp && dev.exp > today ? dev.exp : null;
-          // Auto-select +30 días when renewing a timed license so stacking is immediately visible!
           if (selectedValidity === 'permanente') {
-            selectedValidity = '30d';
+            selectedValidity = '1m';
             for (const b of document.querySelectorAll('#validityPills .pill')) {
-              b.classList.toggle('active', b.dataset.val === '30d');
+              b.classList.toggle('active', b.dataset.val === '1m');
             }
             $('customDateWrap').classList.add('hidden');
           }
@@ -1158,6 +1426,532 @@
       window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     }
 
+    // --- LICENSE HISTORY & RECEIPTS ---
+    function loadReceipts() {
+      try {
+        const list = JSON.parse(localStorage.getItem(RECEIPTS_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveReceipts(list) {
+      localStorage.setItem(RECEIPTS_KEY, JSON.stringify(list));
+    }
+
+    function makeFolio(existingList) {
+      const d = todayIso().replace(/-/g, '');
+      const prefix = `REC-${d}-`;
+      const sameDay = existingList.filter((r) => String(r.folio || '').startsWith(prefix)).length;
+      return `${prefix}${String(sameDay + 1).padStart(2, '0')}`;
+    }
+
+    function seedReceiptsFromDevicesIfEmpty() {
+      const cur = loadReceipts();
+      if (cur.length > 0) return;
+      const devs = loadDevices();
+      if (devs.length === 0) return;
+      const seeded = devs.map((d, i) => {
+        const dt = (d.updatedAt || new Date().toISOString()).slice(0, 10).replace(/-/g, '');
+        return {
+          id: 'rec-seed-' + (d.id || i),
+          folio: `REC-${dt}-${String(i + 1).padStart(2, '0')}`,
+          createdAt: d.updatedAt || new Date().toISOString(),
+          mid: d.mid,
+          name: d.name || 'Cliente MiPunto POS',
+          note: d.note || '',
+          planLabel: d.exp ? 'Licencia con vigencia' : 'Permanente',
+          isRenewal: false,
+          exp: d.exp || null,
+          code: d.code,
+          amount: null,
+          payMethod: 'Transferencia',
+          concept: d.exp ? 'Licencia MiPunto POS' : 'Licencia MiPunto POS · Permanente',
+          receiptNote: '',
+        };
+      });
+      saveReceipts(seeded);
+    }
+
+    function addReceiptRecord({ mid, name, note, planLabel, isRenewal, exp, code, amount, payMethod }) {
+      const list = loadReceipts();
+      const rec = {
+        id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        folio: makeFolio(list),
+        createdAt: new Date().toISOString(),
+        mid,
+        name: name || 'Cliente MiPunto POS',
+        note: note || '',
+        planLabel: planLabel || (exp ? 'Con vigencia' : 'Permanente'),
+        isRenewal: Boolean(isRenewal),
+        exp: exp || null,
+        code,
+        amount: amount !== null && amount !== '' && Number.isFinite(Number(amount)) ? Number(amount) : null,
+        payMethod: payMethod || 'Transferencia',
+        concept: `${isRenewal ? 'Renovación' : 'Licencia'} MiPunto POS · ${planLabel || (exp ? 'Con vigencia' : 'Permanente')}`,
+        receiptNote: '',
+      };
+      list.unshift(rec);
+      if (list.length > 300) list.length = 300;
+      saveReceipts(list);
+      pushToGist(null, list);
+      return rec;
+    }
+
+    function formatMoney(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '$0.00 MXN';
+      return '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' · ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderReceipts() {
+      seedReceiptsFromDevicesIfEmpty();
+      const all = loadReceipts();
+      $('recStatCount').textContent = String(all.length);
+      const totalAmt = all.reduce((sum, r) => sum + (Number.isFinite(Number(r.amount)) && r.amount !== null ? Number(r.amount) : 0), 0);
+      $('recStatTotal').textContent = '$' + totalAmt.toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+      const q = ($('recSearch').value || '').trim().toLowerCase();
+      const filtered = all.filter((r) => {
+        if (!q) return true;
+        return (
+          (r.name || '').toLowerCase().includes(q) ||
+          (r.folio || '').toLowerCase().includes(q) ||
+          (r.mid || '').toLowerCase().includes(q) ||
+          (r.planLabel || '').toLowerCase().includes(q)
+        );
+      });
+
+      const wrap = $('receiptsList');
+      wrap.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'card empty-state';
+        empty.textContent = all.length === 0
+          ? 'Aquí aparecerán las últimas licencias que generes para consultarlas y emitir recibos.'
+          : 'No se encontraron licencias con esa búsqueda.';
+        wrap.appendChild(empty);
+        return;
+      }
+
+      for (const rec of filtered) {
+        const card = document.createElement('div');
+        card.className = 'dev-card';
+
+        const hasAmount = rec.amount !== null && rec.amount !== undefined && rec.amount !== '' && Number.isFinite(Number(rec.amount));
+        const amtHtml = hasAmount
+          ? `<div class="rec-amount">${formatMoney(rec.amount)}</div><div class="dev-date" style="text-align:right;">${rec.payMethod || 'Transferencia'}</div>`
+          : `<div class="rec-amount empty">Sin monto</div>`;
+
+        const tagHtml = rec.isRenewal
+          ? '<span class="badge-active" style="font-size:10px; padding:2px 7px;">Renovación</span>'
+          : '<span class="badge-perm" style="font-size:10px; padding:2px 7px;">Nueva</span>';
+
+        const top = document.createElement('div');
+        top.className = 'dev-top';
+        top.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
+              <span class="rec-folio"></span>
+              ${tagHtml}
+            </div>
+            <div class="dev-name"></div>
+            <div class="dev-mid"></div>
+            <div class="dev-date"></div>
+          </div>
+          <div>${amtHtml}</div>
+        `;
+        top.querySelector('.rec-folio').textContent = rec.folio || 'REC';
+        top.querySelector('.dev-name').textContent = rec.name || 'Cliente MiPunto POS';
+        top.querySelector('.dev-mid').textContent = `${rec.mid} · ${rec.planLabel || (rec.exp ? 'Con vigencia' : 'Permanente')}`;
+        top.querySelector('.dev-date').textContent =
+          `${formatDateTime(rec.createdAt)} · ${rec.exp ? 'Hasta ' + rec.exp : 'Permanente'}`;
+
+        const acts = document.createElement('div');
+        acts.className = 'rec-actions';
+
+        const mkBtn = (svg, lbl, cls, fn) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'act-btn ' + cls;
+          b.innerHTML = `${svg}<span>${lbl}</span>`;
+          b.onclick = fn;
+          return b;
+        };
+
+        acts.appendChild(mkBtn(ICONS.receipt, 'Recibo', 'ren', () => {
+          openReceiptModal(rec.id);
+        }));
+
+        acts.appendChild(mkBtn(ICONS.copy, 'Copiar código', '', async () => {
+          await copyText(rec.code);
+          showToast('Código copiado');
+        }));
+
+        acts.appendChild(mkBtn(ICONS.trash, 'Borrar', 'del', () => {
+          if (!confirm(`¿Eliminar el registro ${rec.folio} (${rec.name}) del historial?`)) return;
+          const next = loadReceipts().filter((x) => x.id !== rec.id);
+          saveReceipts(next);
+          pushToGist(null, next);
+          renderReceipts();
+          showToast('Registro eliminado');
+        }));
+
+        card.appendChild(top);
+        card.appendChild(acts);
+        wrap.appendChild(card);
+      }
+    }
+
+    function openReceiptModal(recId) {
+      const rec = loadReceipts().find((r) => r.id === recId);
+      if (!rec) return;
+      activeReceiptId = rec.id;
+      $('recModalSub').textContent = `${rec.folio} · ${formatDateTime(rec.createdAt)}`;
+      $('recClientInput').value = rec.name || '';
+      $('recAmountInput').value = rec.amount !== null && rec.amount !== undefined ? String(rec.amount) : '';
+      $('recMethodInput').value = rec.payMethod || 'Transferencia';
+      $('recConceptInput').value = rec.concept || `Licencia MiPunto POS · ${rec.planLabel || 'Permanente'}`;
+      $('recNoteInput').value = rec.receiptNote || '';
+      $('recIncludeCode').checked = true;
+      updateReceiptPreview();
+      $('receiptModal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      activeReceiptId = null;
+      $('receiptModal').classList.add('hidden');
+    }
+
+    function getDraftReceiptData() {
+      const rec = loadReceipts().find((r) => r.id === activeReceiptId);
+      if (!rec) return null;
+      const rawAmt = $('recAmountInput').value.trim();
+      const amtNum = rawAmt === '' ? 0 : Number(rawAmt);
+      return {
+        ...rec,
+        name: $('recClientInput').value.trim() || 'Cliente MiPunto POS',
+        amount: rawAmt === '' ? null : (Number.isFinite(amtNum) ? amtNum : 0),
+        amountDisplay: Number.isFinite(amtNum) ? amtNum : 0,
+        payMethod: $('recMethodInput').value || 'Transferencia',
+        concept: $('recConceptInput').value.trim() || `Licencia MiPunto POS · ${rec.planLabel}`,
+        receiptNote: $('recNoteInput').value.trim(),
+        includeCode: $('recIncludeCode').checked,
+      };
+    }
+
+    function updateReceiptPreview() {
+      const d = getDraftReceiptData();
+      if (!d) return;
+      $('prevFolioDate').textContent = `${d.folio} · ${formatDateTime(d.createdAt)}`;
+      const isCortesia = d.payMethod === 'Cortesía';
+      $('prevPaidTag').textContent = isCortesia ? 'CORTESÍA' : 'PAGADO';
+      $('prevMethodLabel').textContent = isCortesia ? 'Licencia de cortesía' : `Total pagado · ${d.payMethod}`;
+      $('prevAmount').textContent = formatMoney(d.amountDisplay);
+      $('prevClient').textContent = d.name;
+      $('prevMid').textContent = d.mid;
+      $('prevConcept').textContent = d.concept;
+      $('prevPlan').textContent = d.planLabel || (d.exp ? 'Con vigencia' : 'Permanente');
+      $('prevExp').textContent = d.exp ? `Hasta ${d.exp}` : 'Permanente (sin vencimiento)';
+      if (d.receiptNote) {
+        $('prevNote').textContent = d.receiptNote;
+        $('prevNoteRow').classList.remove('hidden');
+      } else {
+        $('prevNoteRow').classList.add('hidden');
+      }
+      if (d.includeCode && d.code) {
+        $('prevCodeBox').textContent = d.code;
+        $('prevCodeBox').classList.remove('hidden');
+      } else {
+        $('prevCodeBox').classList.add('hidden');
+      }
+    }
+
+    function saveReceiptEdits(silent = false) {
+      const d = getDraftReceiptData();
+      if (!d) return null;
+      const list = loadReceipts();
+      const idx = list.findIndex((r) => r.id === d.id);
+      if (idx >= 0) {
+        list[idx] = {
+          ...list[idx],
+          name: d.name,
+          amount: d.amount,
+          payMethod: d.payMethod,
+          concept: d.concept,
+          receiptNote: d.receiptNote,
+        };
+        saveReceipts(list);
+        pushToGist(null, list);
+        renderReceipts();
+        if (!silent) showToast('Recibo guardado');
+        return list[idx];
+      }
+      return d;
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const lines = [];
+      let line = '';
+      for (const ch of String(text || '')) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    async function renderReceiptToPngBlob(d) {
+      const W = 1080;
+      const pad = 64;
+      const cardW = W - pad * 2;
+      const codeLines = d.includeCode && d.code ? wrapCanvasText(document.createElement('canvas').getContext('2d'), d.code, 760) : [];
+
+      const rows = [
+        ['Cliente', d.name],
+        ['ID de equipo', d.mid],
+        ['Concepto', d.concept],
+        ['Plan', d.planLabel || (d.exp ? 'Con vigencia' : 'Permanente')],
+        ['Vigencia', d.exp ? `Hasta ${d.exp}` : 'Permanente'],
+      ];
+      if (d.receiptNote) rows.push(['Nota', d.receiptNote]);
+
+      const codeBoxH = codeLines.length > 0 ? 44 + codeLines.length * 30 : 0;
+      const cardH = 440 + rows.length * 56 + (codeBoxH ? codeBoxH + 34 : 0) + 120;
+      const H = cardH + pad * 2;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Background dark gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#13203d');
+      bg.addColorStop(1, '#0b1120');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // White receipt card
+      const rr = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 18;
+      rr(pad, pad, cardW, cardH, 36);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+
+      const innerX = pad + 54;
+      const innerW = cardW - 108;
+      let y = pad + 56;
+
+      // Logo image
+      try {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = 'licencias-icon-180.png?v=2';
+        });
+        ctx.save();
+        rr(innerX, y, 76, 76, 18);
+        ctx.clip();
+        ctx.drawImage(img, innerX, y, 76, 76);
+        ctx.restore();
+      } catch {
+        rr(innerX, y, 76, 76, 18);
+        ctx.fillStyle = '#2563eb';
+        ctx.fill();
+      }
+
+      // Header text
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+      ctx.fillText('MiPunto POS · FixHub', innerX + 96, y + 34);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+      ctx.fillText(`${d.folio}  ·  ${formatDateTime(d.createdAt)}`, innerX + 96, y + 66);
+
+      // Paid badge
+      const isCortesia = d.payMethod === 'Cortesía';
+      const badgeTxt = isCortesia ? 'CORTESÍA' : 'PAGADO';
+      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+      const bw = ctx.measureText(badgeTxt).width + 40;
+      rr(innerX + innerW - bw, y + 14, bw, 46, 23);
+      ctx.fillStyle = '#dcfce7';
+      ctx.fill();
+      ctx.strokeStyle = '#86efac';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#15803d';
+      ctx.fillText(badgeTxt, innerX + innerW - bw + 20, y + 45);
+
+      y += 108;
+      // Dashed divider
+      ctx.save();
+      ctx.setLineDash([8, 8]);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(innerX, y);
+      ctx.lineTo(innerX + innerW, y);
+      ctx.stroke();
+      ctx.restore();
+
+      y += 32;
+      // Total box
+      rr(innerX, y, innerW, 138, 22);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+      ctx.fillText((isCortesia ? 'LICENCIA DE CORTESÍA' : `TOTAL PAGADO · ${d.payMethod.toUpperCase()}`), innerX + innerW / 2, y + 44);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 54px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+      ctx.fillText(formatMoney(d.amountDisplay), innerX + innerW / 2, y + 108);
+      ctx.textAlign = 'left';
+
+      y += 182;
+      // Details rows
+      for (const [lbl, val] of rows) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+        ctx.fillText(lbl, innerX, y);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = lbl === 'ID de equipo'
+          ? '700 24px ui-monospace, SFMono-Regular, Menlo, monospace'
+          : '700 24px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(val), innerX + innerW, y);
+        ctx.textAlign = 'left';
+        y += 56;
+      }
+
+      // Activation code box
+      if (d.includeCode && d.code) {
+        y += 8;
+        ctx.font = '600 21px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const wrapped = wrapCanvasText(ctx, d.code, innerW - 44);
+        const bh = 44 + wrapped.length * 30;
+        rr(innerX, y, innerW, bh, 18);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#1e3a8a';
+        let cy = y + 36;
+        for (const ln of wrapped) {
+          ctx.fillText(ln, innerX + 22, cy);
+          cy += 30;
+        }
+        y += bh + 32;
+      }
+
+      // Footer
+      ctx.save();
+      ctx.setLineDash([8, 8]);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(innerX, y);
+      ctx.lineTo(innerX + innerW, y);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 21px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+      ctx.fillText('FixHub · Soporte Técnico MiPunto POS', innerX + innerW / 2, y + 42);
+      ctx.fillText('WhatsApp: 351 174 31 38  ·  criisto12.github.io', innerX + innerW / 2, y + 74);
+
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    }
+
+    async function shareReceiptPng() {
+      const saved = saveReceiptEdits(true);
+      const d = getDraftReceiptData();
+      if (!d || !saved) return;
+      try {
+        const blob = await renderReceiptToPngBlob(d);
+        const filename = `${d.folio || 'Recibo-MiPuntoPOS'}.png`;
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Recibo ${d.folio} — MiPunto POS`,
+            text: `Recibo de licencia MiPunto POS (${d.name})`,
+          });
+          showToast('Recibo compartido');
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Imagen PNG descargada');
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') showToast('No se pudo generar la imagen');
+      }
+    }
+
+    function shareReceiptWhatsApp() {
+      saveReceiptEdits(true);
+      const d = getDraftReceiptData();
+      if (!d) return;
+      const lines = [
+        `*RECIBO DE LICENCIA — MiPunto POS*`,
+        `Folio: *${d.folio}*`,
+        `Fecha: ${formatDateTime(d.createdAt)}`,
+        ``,
+        `Cliente: *${d.name}*`,
+        `ID de equipo: \`${d.mid}\``,
+        `Concepto: ${d.concept}`,
+        `Plan: ${d.planLabel}`,
+        `Vigencia: ${d.exp ? 'Hasta ' + d.exp : 'Permanente'}`,
+        `Total pagado: *${formatMoney(d.amountDisplay)}* (${d.payMethod})`,
+      ];
+      if (d.receiptNote) lines.push(`Nota: ${d.receiptNote}`);
+      if (d.includeCode && d.code) {
+        lines.push('', `Código de activación:`, d.code);
+      }
+      lines.push('', `¡Gracias por tu preferencia! · FixHub (351 174 31 38)`);
+      window.location.href = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
     function highlightTabButton(idx) {
       for (const b of document.querySelectorAll('#tabBar .tab-btn')) {
         b.classList.toggle('active', Number(b.dataset.tab) === idx);
@@ -1165,19 +1959,21 @@
     }
 
     function switchTab(idx) {
-      activeTabIndex = Math.max(0, Math.min(2, Number(idx) || 0));
+      activeTabIndex = Math.max(0, Math.min(TOTAL_TABS - 1, Number(idx) || 0));
       const track = $('pagesTrack');
       const indicator = $('tabIndicator');
       const capsule = document.querySelector('#tabBar .tabbar-capsule');
       track.classList.remove('dragging');
       indicator.classList.remove('dragging');
       if (capsule) capsule.classList.remove('dragging');
-      track.style.transform = `translate3d(-${activeTabIndex * 33.333333}%, 0, 0)`;
+      track.style.transform = `translate3d(-${activeTabIndex * (100 / TOTAL_TABS)}%, 0, 0)`;
       indicator.style.transform = `translate3d(${activeTabIndex * 100}%, 0, 0)`;
       highlightTabButton(activeTabIndex);
       if (activeTabIndex === 1) {
         renderDevices();
         pullFromGist(true);
+      } else if (activeTabIndex === 2) {
+        renderReceipts();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1191,18 +1987,19 @@
       let startX = 0, startY = 0, dx = 0, lockedAxis = null, dragging = false;
 
       function applyDragProgress(progress) {
+        const maxIdx = TOTAL_TABS - 1;
         const floatTab = activeTabIndex + progress;
-        const clamped = Math.max(-0.14, Math.min(2.14, floatTab));
+        const clamped = Math.max(-0.14, Math.min(maxIdx + 0.14, floatTab));
         const stretch = 1 + Math.min(0.14, Math.abs(progress) * 0.24);
         const squish = 1 - Math.min(0.05, Math.abs(progress) * 0.08);
         indicator.style.transform = `translate3d(${clamped * 100}%, 0, 0) scaleX(${stretch}) scaleY(${squish})`;
-        highlightTabButton(Math.round(Math.max(0, Math.min(2, floatTab))));
+        highlightTabButton(Math.round(Math.max(0, Math.min(maxIdx, floatTab))));
       }
 
       vp.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         dx = 0;
@@ -1230,7 +2027,7 @@
 
         // Rubber-band resistance at edges
         let effectiveDx = diffX;
-        if ((activeTabIndex === 0 && diffX > 0) || (activeTabIndex === 2 && diffX < 0)) {
+        if ((activeTabIndex === 0 && diffX > 0) || (activeTabIndex === TOTAL_TABS - 1 && diffX < 0)) {
           effectiveDx = diffX * 0.25;
         }
         dx = effectiveDx;
@@ -1245,7 +2042,7 @@
         dragging = false;
         if (lockedAxis === 'x') {
           const threshold = Math.min(80, vp.clientWidth * 0.2);
-          if (dx < -threshold && activeTabIndex < 2) {
+          if (dx < -threshold && activeTabIndex < TOTAL_TABS - 1) {
             switchTab(activeTabIndex + 1);
           } else if (dx > threshold && activeTabIndex > 0) {
             switchTab(activeTabIndex - 1);
@@ -1282,7 +2079,7 @@
           }
           const rect = capsule.getBoundingClientRect();
           const rel = (x - rect.left - 5) / Math.max(1, rect.width - 10);
-          const floatTab = Math.max(0, Math.min(2, rel * 3 - 0.5));
+          const floatTab = Math.max(0, Math.min(TOTAL_TABS - 1, rel * TOTAL_TABS - 0.5));
           capTargetIdx = Math.round(floatTab);
           const w = Math.max(1, vp.clientWidth);
           track.style.transform = `translate3d(${-floatTab * w}px, 0, 0)`;
@@ -1319,6 +2116,7 @@
         $('btnLockNow').classList.toggle('hidden', !stored.encrypted);
         updateSyncUi();
         renderDevices();
+        renderReceipts();
         switchTab(activeTabIndex);
         pullFromGist(true);
       } else if (mode === 'unlock') {
@@ -1366,6 +2164,7 @@
     });
 
     $('devSearch').addEventListener('input', renderDevices);
+    $('recSearch').addEventListener('input', renderReceipts);
 
     $('midInput').addEventListener('input', (e) => {
       const val = e.target.value;
@@ -1393,6 +2192,21 @@
       $('customDateWrap').classList.toggle('hidden', selectedValidity !== 'custom');
       refreshRenewUi();
     });
+
+    $('customModePills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      customMode = btn.dataset.cmode;
+      for (const b of document.querySelectorAll('#customModePills .pill')) {
+        b.classList.toggle('active', b === btn);
+      }
+      $('customDaysField').classList.toggle('hidden', customMode !== 'days');
+      $('customDateField').classList.toggle('hidden', customMode !== 'date');
+      refreshRenewUi();
+    });
+
+    $('customDaysInput').addEventListener('input', refreshRenewUi);
+    $('customDate').addEventListener('input', refreshRenewUi);
 
     $('btnLinkKey').addEventListener('click', async () => {
       const errEl = $('setupErr');
@@ -1454,29 +2268,71 @@
         const iat = todayIso();
         const exp = computeTargetExpiration();
         if (selectedValidity === 'custom' && !exp) {
-          throw new Error('Selecciona una fecha de vencimiento.');
+          throw new Error(
+            customMode === 'days'
+              ? 'Ingresa una cantidad válida de días (mínimo 1).'
+              : 'Selecciona una fecha límite de vencimiento.'
+          );
         }
+
+        const existedBefore = loadDevices().some((d) => d.mid === mid);
+        const planLabel = getSelectedPlanLabel();
+        const rawAmount = $('amountInput').value.trim();
+        const payMethod = $('payMethodInput').value || 'Transferencia';
 
         const payload = { v: 1, mid, name, exp, iat };
         const payloadB64 = bytesToB64Url(new TextEncoder().encode(JSON.stringify(payload)));
         const sigBuf = await crypto.subtle.sign('Ed25519', unlockedPrivateKey, new TextEncoder().encode(payloadB64));
         const code = `MPOS-${payloadB64}.${bytesToB64Url(new Uint8Array(sigBuf))}`;
 
-        lastGenerated = { mid, name, note, exp, code };
+        upsertDevice({ mid, name, note, exp, code });
+        const rec = addReceiptRecord({
+          mid,
+          name,
+          note,
+          planLabel,
+          isRenewal: existedBefore,
+          exp,
+          code,
+          amount: rawAmount === '' ? null : Number(rawAmount),
+          payMethod,
+        });
+        renderReceipts();
+
+        lastGenerated = { mid, name, note, exp, code, receiptId: rec.id };
         $('resMid').textContent = mid;
         $('resExp').textContent = exp ? `Hasta ${exp}` : 'Permanente';
         $('resCode').textContent = code;
         $('resultCard').classList.remove('hidden');
 
-        upsertDevice({ mid, name, note, exp, code });
         renewingFromExp = exp && exp > todayIso() ? exp : null;
         refreshRenewUi();
-        showToast('Código generado y guardado');
+        showToast('Código generado y registrado');
       } catch (err) {
         errEl.textContent = err.message || 'Error al generar el código.';
         errEl.classList.remove('hidden');
       }
     });
+
+    $('btnOpenLastReceipt').addEventListener('click', () => {
+      if (lastGenerated && lastGenerated.receiptId) {
+        openReceiptModal(lastGenerated.receiptId);
+      }
+    });
+
+    $('btnCloseReceipt').addEventListener('click', closeReceiptModal);
+    $('receiptModal').addEventListener('click', (e) => {
+      if (e.target === $('receiptModal')) closeReceiptModal();
+    });
+    for (const id of ['recClientInput', 'recAmountInput', 'recMethodInput', 'recConceptInput', 'recNoteInput', 'recIncludeCode']) {
+      $(id).addEventListener('input', updateReceiptPreview);
+      $(id).addEventListener('change', updateReceiptPreview);
+    }
+    $('btnSaveReceiptOnly').addEventListener('click', () => {
+      saveReceiptEdits(false);
+    });
+    $('btnShareReceiptImg').addEventListener('click', shareReceiptPng);
+    $('btnShareReceiptWa').addEventListener('click', shareReceiptWhatsApp);
 
     $('btnCopy').addEventListener('click', async () => {
       if (!lastGenerated) return;
