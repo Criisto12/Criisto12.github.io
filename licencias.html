@@ -355,7 +355,13 @@
         </div>
 
         <div class="card" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
-          <input id="devSearch" type="search" placeholder="🔍 Buscar por negocio, ID de equipo o nota..." />
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="devSearch" type="search" placeholder="🔍 Buscar por negocio, ID o nota..." style="flex:1;" />
+            <button id="btnSyncNow" type="button" class="pill hidden" style="padding:11px 12px; background:#1e2d48; color:#93c5fd; border-color:#334a70;" title="Sincronizar con tu Mac">
+              ☁️ Sync
+            </button>
+          </div>
+          <div id="syncStatusLine" class="hidden" style="font-size:11.5px; color:#86efac; font-weight:600;"></div>
           <div class="filter-pills" id="devFilters">
             <button type="button" class="pill active" data-filter="all">Todos</button>
             <button type="button" class="pill" data-filter="perm">Permanentes</button>
@@ -369,6 +375,28 @@
 
       <!-- TAB 3: AJUSTES -->
       <section id="tabSettings" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <h2>☁️ Sincronización Mac ↔ iPhone</h2>
+          <p id="syncCardSub" class="sub">
+            Sincroniza automáticamente tus licencias entre tu Mac y tu iPhone usando tu Gist privado de GitHub.
+          </p>
+          <div id="syncConfigWrap">
+            <label for="syncPairInput">Pegar código de vinculación + nube (MPPAIR-...)</label>
+            <textarea id="syncPairInput" rows="2" class="mono" placeholder="Pega aquí el código MPPAIR-... del vinculador de tu Mac"></textarea>
+            <button id="btnApplyPairSettings" type="button" class="btn btn-primary" style="margin-top:10px;">
+              Conectar sincronización ahora
+            </button>
+          </div>
+          <div id="syncActiveWrap" class="hidden">
+            <div style="padding:10px 12px; border-radius:12px; background:rgba(22,163,74,0.14); border:1px solid rgba(34,197,94,0.35); color:#86efac; font-size:12.5px; font-weight:700; margin-bottom:10px;">
+              ✓ Conectado a tu Gist privado de GitHub
+            </div>
+            <button id="btnSyncSettingsNow" type="button" class="btn btn-sec">
+              🔄 Sincronizar equipos ahora
+            </button>
+          </div>
+        </div>
+
         <div class="card">
           <h2>Seguridad y PIN</h2>
           <p class="sub">Protege tu llave maestra con un PIN en este iPhone. Si lo dejas vacío, entras directo sin PIN.</p>
@@ -446,9 +474,11 @@
     const STORAGE_KEY = 'mipunto_seller_key_v1';
     const DEVICES_KEY = 'mipunto_seller_devices_v2';
     const LEGACY_HISTORY_KEY = 'mipunto_seller_history_v1';
+    const GIST_FILENAME = 'mipunto-equipos.json';
 
     let unlockedPrivateKey = null;
     let unlockedRawKeyB64 = null;
+    let unlockedSync = null; // { gistId, token } | null
     let selectedValidity = 'permanente';
     let lastGenerated = null;
     let activeTab = 'generate';
@@ -479,17 +509,38 @@
       return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
     }
 
-    function extractPkcs8Bytes(raw) {
+    function parsePairingInput(raw) {
       let str = String(raw || '').trim();
-      const hashIdx = str.indexOf('#k=');
-      if (hashIdx >= 0) str = decodeURIComponent(str.slice(hashIdx + 3));
+      const pIdx = str.indexOf('#p=');
+      if (pIdx >= 0) str = 'MPPAIR-' + decodeURIComponent(str.slice(pIdx + 3));
+      const kIdx = str.indexOf('#k=');
+      if (kIdx >= 0) str = decodeURIComponent(str.slice(kIdx + 3));
+
+      if (str.startsWith('MPPAIR-')) {
+        const jsonStr = new TextDecoder().decode(b64ToBytes(str.slice(7)));
+        const obj = JSON.parse(jsonStr);
+        if (!obj || !obj.k) throw new Error('Código MPPAIR inválido.');
+        return {
+          pkcs8: b64ToBytes(obj.k),
+          sync: obj.g && obj.t ? { gistId: String(obj.g), token: String(obj.t) } : null,
+        };
+      }
+
       const cleaned = str
         .replace(/-----BEGIN [A-Z ]+-----/g, '')
         .replace(/-----END [A-Z ]+-----/g, '')
         .replace(/\s+/g, '')
         .trim();
-      if (!cleaned) throw new Error('Ingresa una llave privada válida.');
-      return b64ToBytes(cleaned);
+      if (!cleaned) throw new Error('Ingresa una llave privada o código MPPAIR válido.');
+      return { pkcs8: b64ToBytes(cleaned), sync: null };
+    }
+
+    function buildPairCode() {
+      if (!unlockedRawKeyB64) return '';
+      const payload = unlockedSync
+        ? { k: unlockedRawKeyB64, g: unlockedSync.gistId, t: unlockedSync.token }
+        : { k: unlockedRawKeyB64 };
+      return 'MPPAIR-' + bytesToB64Url(new TextEncoder().encode(JSON.stringify(payload)));
     }
 
     async function importAndVerifyPrivateKey(pkcs8Bytes) {
@@ -523,13 +574,20 @@
       );
     }
 
-    async function saveStoredKey(pkcs8Bytes, pin) {
+    async function saveStoredBundle(pkcs8Bytes, syncCfg, pin) {
+      const bundle = {
+        k: bytesToB64Url(pkcs8Bytes),
+        g: syncCfg?.gistId || null,
+        t: syncCfg?.token || null,
+      };
+      const bundleBytes = new TextEncoder().encode(JSON.stringify(bundle));
       if (pin && pin.trim().length > 0) {
         const salt = crypto.getRandomValues(new Uint8Array(16));
         const iv = crypto.getRandomValues(new Uint8Array(12));
         const aesKey = await derivePinKey(pin.trim(), salt);
-        const enc = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, pkcs8Bytes));
+        const enc = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, bundleBytes));
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          v: 2,
           encrypted: true,
           salt: bytesToB64Url(salt),
           iv: bytesToB64Url(iv),
@@ -537,10 +595,97 @@
         }));
       } else {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          v: 2,
           encrypted: false,
-          data: bytesToB64Url(pkcs8Bytes),
+          data: bytesToB64Url(bundleBytes),
         }));
       }
+    }
+
+    async function pullFromGist(silent = false) {
+      if (!unlockedSync?.gistId || !unlockedSync?.token) return false;
+      const statusEl = $('syncStatusLine');
+      if (statusEl) {
+        statusEl.textContent = '☁️ Sincronizando con tu Mac...';
+        statusEl.classList.remove('hidden');
+      }
+      try {
+        const res = await fetch(`https://api.github.com/gists/${unlockedSync.gistId}?t=${Date.now()}`, {
+          headers: {
+            Authorization: `Bearer ${unlockedSync.token}`,
+            Accept: 'application/vnd.github+json',
+          },
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const content = data?.files?.[GIST_FILENAME]?.content;
+        const remote = content ? JSON.parse(content) : [];
+        if (Array.isArray(remote)) {
+          const normalized = remote
+            .filter((d) => d && (d.mid || d.machineId) && d.code)
+            .map((d) => ({
+              id: d.id || 'dev-' + String(d.mid || d.machineId).toLowerCase(),
+              mid: String(d.mid || d.machineId).toUpperCase(),
+              name: d.name || 'Cliente MiPunto POS',
+              note: d.note || '',
+              exp: d.exp ?? d.expiresAt ?? null,
+              code: d.code,
+              updatedAt: d.updatedAt || d.issuedAt || new Date().toISOString(),
+            }));
+          saveDevices(normalized);
+          if (activeTab === 'devices') renderDevices();
+        }
+        if (statusEl) {
+          statusEl.textContent = '☁️ Sincronizado con tu Mac · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+        }
+        if (!silent) showToast('Equipos sincronizados ☁️');
+        return true;
+      } catch {
+        if (statusEl) statusEl.textContent = 'Sin conexión (usando copia local)';
+        if (!silent) showToast('No se pudo conectar para sincronizar');
+        return false;
+      }
+    }
+
+    async function pushToGist(list) {
+      if (!unlockedSync?.gistId || !unlockedSync?.token) return false;
+      const statusEl = $('syncStatusLine');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${unlockedSync.gistId}`, {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${unlockedSync.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify(list, null, 2),
+              },
+            },
+          }),
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (statusEl) {
+          statusEl.textContent = '☁️ Guardado en la nube · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+          statusEl.classList.remove('hidden');
+        }
+        return true;
+      } catch {
+        if (statusEl) {
+          statusEl.textContent = 'Guardado local (se sincronizará al reconectar)';
+          statusEl.classList.remove('hidden');
+        }
+        return false;
+      }
+    }
+
+    function updateSyncUi() {
+      const hasSync = Boolean(unlockedSync?.gistId && unlockedSync?.token);
+      $('btnSyncNow').classList.toggle('hidden', !hasSync);
+      $('syncActiveWrap').classList.toggle('hidden', !hasSync);
+      $('syncConfigWrap').classList.toggle('hidden', hasSync);
     }
 
     // --- DEVICES STORAGE & MIGRATION ---
@@ -611,6 +756,7 @@
         });
       }
       saveDevices(list);
+      pushToGist(list);
     }
 
     function updateDeviceBadge(count) {
@@ -730,8 +876,9 @@
           if (!confirm(`¿Eliminar "${dev.name}" (${dev.mid}) de tu lista de equipos registrados?`)) return;
           const next = loadDevices().filter((x) => x.id !== dev.id);
           saveDevices(next);
+          pushToGist(next);
           renderDevices();
-          showToast('Equipo eliminado de la lista');
+          showToast('Equipo eliminado');
         }));
 
         card.appendChild(top);
@@ -770,7 +917,10 @@
       for (const b of document.querySelectorAll('#tabBar .tab-btn')) {
         b.classList.toggle('active', b.dataset.tab === tab);
       }
-      if (tab === 'devices') renderDevices();
+      if (tab === 'devices') {
+        renderDevices();
+        pullFromGist(true);
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -788,8 +938,10 @@
         $('pwaTip').classList.toggle('hidden', isStandalone || !isIos);
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         $('btnLockNow').classList.toggle('hidden', !stored.encrypted);
+        updateSyncUi();
         updateDeviceBadge(loadDevices().length);
         switchTab(activeTab);
+        pullFromGist(true);
       } else if (mode === 'unlock') {
         pill.textContent = 'Bloqueado (PIN)';
         pill.classList.add('locked');
@@ -859,14 +1011,15 @@
       const errEl = $('setupErr');
       errEl.classList.add('hidden');
       try {
-        const pkcs8 = extractPkcs8Bytes($('keyInput').value);
-        unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
-        unlockedRawKeyB64 = bytesToB64Url(pkcs8);
-        await saveStoredKey(pkcs8, $('setupPin').value);
+        const parsed = parsePairingInput($('keyInput').value);
+        unlockedPrivateKey = await importAndVerifyPrivateKey(parsed.pkcs8);
+        unlockedRawKeyB64 = bytesToB64Url(parsed.pkcs8);
+        unlockedSync = parsed.sync;
+        await saveStoredBundle(parsed.pkcs8, parsed.sync, $('setupPin').value);
         $('keyInput').value = '';
         $('setupPin').value = '';
         setView('gen');
-        showToast('¡iPhone vinculado correctamente!');
+        showToast(parsed.sync ? '¡iPhone vinculado + Nube activa ☁️!' : '¡iPhone vinculado!');
       } catch (err) {
         errEl.textContent = err.message || 'No se pudo vincular la llave.';
         errEl.classList.remove('hidden');
@@ -882,8 +1035,17 @@
         const dec = new Uint8Array(
           await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(stored.iv) }, aesKey, b64ToBytes(stored.data))
         );
-        unlockedPrivateKey = await importAndVerifyPrivateKey(dec);
-        unlockedRawKeyB64 = bytesToB64Url(dec);
+        if (stored.v === 2) {
+          const obj = JSON.parse(new TextDecoder().decode(dec));
+          const pkcs8 = b64ToBytes(obj.k);
+          unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
+          unlockedRawKeyB64 = obj.k;
+          unlockedSync = obj.g && obj.t ? { gistId: obj.g, token: obj.t } : null;
+        } else {
+          unlockedPrivateKey = await importAndVerifyPrivateKey(dec);
+          unlockedRawKeyB64 = bytesToB64Url(dec);
+          unlockedSync = null;
+        }
         $('unlockPin').value = '';
         setView('gen');
       } catch {
@@ -945,15 +1107,36 @@
     });
 
     $('btnCopyKeyForPwa').addEventListener('click', async () => {
-      if (!unlockedRawKeyB64) return;
-      await copyText(unlockedRawKeyB64);
-      showToast('Llave copiada — pégala en la App de Inicio');
+      const code = buildPairCode();
+      if (!code) return;
+      await copyText(code);
+      showToast('Código completo copiado — pégalo en la App de Inicio');
     });
 
     $('btnCopyKeySettings').addEventListener('click', async () => {
-      if (!unlockedRawKeyB64) return;
-      await copyText(unlockedRawKeyB64);
-      showToast('Llave de vinculación copiada');
+      const code = buildPairCode();
+      if (!code) return;
+      await copyText(code);
+      showToast('Código de vinculación copiado');
+    });
+
+    $('btnSyncNow').addEventListener('click', () => pullFromGist(false));
+    $('btnSyncSettingsNow').addEventListener('click', () => pullFromGist(false));
+
+    $('btnApplyPairSettings').addEventListener('click', async () => {
+      try {
+        const parsed = parsePairingInput($('syncPairInput').value);
+        if (!parsed.sync) throw new Error('Ese código no incluye datos de sincronización (usa MPPAIR-...).');
+        unlockedPrivateKey = await importAndVerifyPrivateKey(parsed.pkcs8);
+        unlockedRawKeyB64 = bytesToB64Url(parsed.pkcs8);
+        unlockedSync = parsed.sync;
+        await saveStoredBundle(parsed.pkcs8, parsed.sync, '');
+        $('syncPairInput').value = '';
+        updateSyncUi();
+        await pullFromGist(false);
+      } catch (err) {
+        showToast(err.message || 'Código inválido');
+      }
     });
 
     $('btnSavePin').addEventListener('click', async () => {
@@ -963,7 +1146,7 @@
         showToast('Usa al menos 4 dígitos o déjalo vacío');
         return;
       }
-      await saveStoredKey(b64ToBytes(unlockedRawKeyB64), pin);
+      await saveStoredBundle(b64ToBytes(unlockedRawKeyB64), unlockedSync, pin);
       $('newPinInput').value = '';
       $('btnLockNow').classList.toggle('hidden', !pin);
       showToast(pin ? 'PIN guardado correctamente 🔒' : 'PIN desactivado');
@@ -972,6 +1155,7 @@
     $('btnLockNow').addEventListener('click', () => {
       unlockedPrivateKey = null;
       unlockedRawKeyB64 = null;
+      unlockedSync = null;
       setView('unlock');
     });
 
@@ -999,10 +1183,24 @@
           const cur = loadDevices();
           const map = new Map(cur.map((d) => [d.mid, d]));
           for (const item of imported) {
-            if (item && item.mid && item.code) map.set(item.mid, item);
+            const mid = item && (item.mid || item.machineId);
+            if (mid && item.code) {
+              const cleanMid = String(mid).toUpperCase();
+              map.set(cleanMid, {
+                id: item.id || 'dev-' + cleanMid.toLowerCase(),
+                mid: cleanMid,
+                name: item.name || 'Cliente MiPunto POS',
+                note: item.note || '',
+                exp: item.exp ?? item.expiresAt ?? null,
+                code: item.code,
+                updatedAt: item.updatedAt || item.issuedAt || new Date().toISOString(),
+              });
+            }
           }
-          saveDevices(Array.from(map.values()));
-          showToast('Equipos importados correctamente ✓');
+          const merged = Array.from(map.values());
+          saveDevices(merged);
+          pushToGist(merged);
+          showToast('Equipos importados y sincronizados ✓');
         } catch {
           showToast('No se pudo leer el archivo JSON');
         }
@@ -1032,7 +1230,9 @@
       if (dev) {
         dev.name = $('editDevName').value.trim() || 'Cliente MiPunto POS';
         dev.note = $('editDevNote').value.trim();
+        dev.updatedAt = new Date().toISOString();
         saveDevices(list);
+        pushToGist(list);
         renderDevices();
         showToast('Equipo actualizado ✓');
       }
@@ -1042,15 +1242,15 @@
     // Startup
     (async function init() {
       try {
-        if (location.hash && location.hash.startsWith('#k=')) {
-          const rawKey = decodeURIComponent(location.hash.slice(3));
+        if (location.hash && (location.hash.startsWith('#p=') || location.hash.startsWith('#k='))) {
+          const parsed = parsePairingInput(location.hash);
           history.replaceState(null, '', location.pathname);
-          const pkcs8 = extractPkcs8Bytes(rawKey);
-          unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
-          unlockedRawKeyB64 = bytesToB64Url(pkcs8);
-          await saveStoredKey(pkcs8, '');
+          unlockedPrivateKey = await importAndVerifyPrivateKey(parsed.pkcs8);
+          unlockedRawKeyB64 = bytesToB64Url(parsed.pkcs8);
+          unlockedSync = parsed.sync;
+          await saveStoredBundle(parsed.pkcs8, parsed.sync, '');
           setView('gen');
-          showToast('¡iPhone vinculado con éxito!');
+          showToast(parsed.sync ? '¡iPhone vinculado + Nube activa ☁️!' : '¡iPhone vinculado!');
           return;
         }
       } catch (err) {
@@ -1069,10 +1269,18 @@
         const stored = JSON.parse(rawStored);
         if (stored.encrypted) {
           setView('unlock');
+        } else if (stored.v === 2) {
+          const obj = JSON.parse(new TextDecoder().decode(b64ToBytes(stored.data)));
+          const pkcs8 = b64ToBytes(obj.k);
+          unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
+          unlockedRawKeyB64 = obj.k;
+          unlockedSync = obj.g && obj.t ? { gistId: obj.g, token: obj.t } : null;
+          setView('gen');
         } else {
           const bytes = b64ToBytes(stored.data);
           unlockedPrivateKey = await importAndVerifyPrivateKey(bytes);
           unlockedRawKeyB64 = bytesToB64Url(bytes);
+          unlockedSync = null;
           setView('gen');
         }
       } catch {
