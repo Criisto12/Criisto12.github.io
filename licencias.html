@@ -23,48 +23,53 @@
       --blue: #2563eb;
       --blue-hi: #3b82f6;
       --green: #16a34a;
-      --green-hi: #22c55e;
       --red: #ef4444;
       --amber: #f59e0b;
+      --tab-h: 66px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    html {
       margin: 0;
       padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      height: 100%;
+      background-color: #0b1120;
+      overscroll-behavior-y: none;
+    }
+    body {
+      margin: 0;
+      padding: calc(14px + env(safe-area-inset-top)) 15px calc(92px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #0b1120;
+      background-image: radial-gradient(circle at top, #172554 0%, #0b1120 55%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    body {
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
-    }
-    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .wrap { max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .header {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 4px 2px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .logo {
       width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, #2563eb, #10b981);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-      font-size: 20px;
+      object-fit: cover; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
     }
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand h1 { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
     .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .status-pill {
       font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
       background: rgba(22, 163, 74, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
-      white-space: nowrap;
+      white-space: nowrap; flex-shrink: 0;
     }
     .status-pill.locked {
       background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.35);
     }
     .card {
-      background: rgba(17, 27, 46, 0.92);
+      background: rgba(17, 27, 46, 0.94);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
@@ -76,16 +81,17 @@
     label:first-of-type { margin-top: 0; }
     input, textarea {
       width: 100%; border-radius: 12px; border: 1px solid #304568;
-      background: #0d1627; color: #fff; padding: 12px 13px; font-size: 16px;
+      background: #0d1627; color: #fff; padding: 11px 13px; font-size: 16px;
       font-family: inherit; outline: none; transition: border-color .15s;
     }
     input:focus, textarea:focus { border-color: var(--blue-hi); }
     input.mono, textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
     .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 4px; }
+    .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
     .pill {
-      padding: 10px 6px; border-radius: 11px; border: 1px solid #304568;
-      background: #0d1627; color: #cbd5e1; font-size: 12.5px; font-weight: 700;
-      text-align: center; cursor: pointer; transition: all .12s;
+      padding: 9px 10px; border-radius: 11px; border: 1px solid #304568;
+      background: #0d1627; color: #cbd5e1; font-size: 12px; font-weight: 700;
+      text-align: center; cursor: pointer; transition: all .12s; white-space: nowrap;
     }
     .pill.active {
       background: var(--blue); border-color: var(--blue-hi); color: #fff;
@@ -93,12 +99,12 @@
     }
     .btn {
       width: 100%; border: none; border-radius: 13px; padding: 13px 16px;
-      font-size: 15px; font-weight: 800; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: transform .1s, opacity .15s;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; margin-top: 16px; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; margin-top: 15px; }
     .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
     .btn-sec { background: #1e2d48; color: #e2e8f0; border: 1px solid #334a70; }
     .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
@@ -106,10 +112,6 @@
     .err {
       margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
       background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.38); color: #fecaca;
-    }
-    .ok-box {
-      margin-top: 10px; padding: 11px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
-      background: rgba(22, 163, 74, 0.14); border: 1px solid rgba(34, 197, 94, 0.38); color: #bbf7d0;
     }
     .code-box {
       background: #070d1a; border: 1px solid #2a3d61; border-radius: 12px;
@@ -122,48 +124,127 @@
       margin-bottom: 8px; flex-wrap: wrap; gap: 6px;
     }
     .meta strong { color: #fff; }
-    .hist-item {
-      padding: 11px 0; border-bottom: 1px solid #1e2d48;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .hist-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .hist-name { font-size: 13.5px; font-weight: 700; color: #fff; }
-    .hist-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: ui-monospace, Menlo, monospace; }
-    .mini-btn {
-      padding: 7px 11px; border-radius: 9px; border: 1px solid #334a70;
-      background: #1e2d48; color: #e2e8f0; font-size: 12px; font-weight: 700;
-      cursor: pointer; flex-shrink: 0;
-    }
     .tip {
       font-size: 12px; color: #93c5fd; background: rgba(37, 99, 235, 0.12);
       border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 14px;
       padding: 11px 13px; line-height: 1.45;
     }
     .hidden { display: none !important; }
+
+    /* Devices list */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .stat-box {
+      background: rgba(17, 27, 46, 0.94); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 10px; text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .dev-card {
+      background: rgba(17, 27, 46, 0.94); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .dev-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .dev-name { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .dev-mid {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; color: #93c5fd; font-weight: 700; margin-top: 3px;
+    }
+    .dev-note { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .dev-date { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .badge-perm {
+      font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      background: rgba(22, 163, 74, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+    .badge-active {
+      font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.38);
+      white-space: nowrap;
+    }
+    .badge-exp {
+      font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.38);
+      white-space: nowrap;
+    }
+    .dev-actions {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      padding-top: 8px; border-top: 1px solid #1e2d48;
+    }
+    .act-btn {
+      padding: 8px 4px; border-radius: 10px; border: 1px solid #2b3f63;
+      background: #0d1627; color: #e2e8f0; font-size: 11px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .act-btn:active { transform: scale(0.96); }
+    .act-btn.wa { border-color: rgba(22, 163, 74, 0.45); color: #86efac; }
+    .act-btn.del { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .empty-state {
+      text-align: center; padding: 36px 20px; color: var(--muted); font-size: 13.5px;
+    }
+
+    /* Bottom iOS Tab Bar */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(51, 74, 112, 0.55);
+      padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
+      display: flex; justify-content: center;
+    }
+    .tabbar-inner {
+      width: 100%; max-width: 540px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .tab-btn {
+      position: relative; background: transparent; border: none; color: #94a3b8;
+      padding: 6px 8px; border-radius: 12px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 700; transition: all .15s;
+    }
+    .tab-btn .ico { font-size: 19px; line-height: 1; }
+    .tab-btn.active {
+      color: #60a5fa; background: rgba(37, 99, 235, 0.15);
+    }
+    .tab-badge {
+      position: absolute; top: 3px; right: calc(50% - 26px);
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: #2563eb; color: #fff; font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Edit Device Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(5, 9, 18, 0.72);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+    }
+    .modal-sheet {
+      width: 100%; max-width: 500px; background: #111b2e;
+      border: 1px solid #2c4166; border-radius: 22px; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+    .modal-sheet h3 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+
     .toast {
-      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom));
       transform: translateX(-50%); background: #16a34a; color: #fff;
       padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); z-index: 99;
-      opacity: 0; pointer-events: none; transition: opacity .2s;
+      opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap;
     }
     .toast.show { opacity: 1; }
-    .footer-actions {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 4px 2px;
-    }
-    .link-btn {
-      background: none; border: none; color: var(--muted); font-size: 12px;
-      font-weight: 600; cursor: pointer; padding: 6px;
-    }
-    .link-btn.danger { color: #f87171; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="header">
       <div class="brand">
-        <img class="logo" src="licencias-icon-180.png?v=2" alt="Licencias MiPunto POS" style="padding:0; object-fit:cover;" />
+        <img class="logo" src="licencias-icon-180.png?v=2" alt="Licencias MiPunto POS" />
         <div>
           <h1>Licencias MiPunto POS</h1>
           <p>Panel privado del vendedor · FixHub</p>
@@ -176,16 +257,15 @@
     <section id="viewSetup" class="card hidden">
       <h2>Vincula tu iPhone (solo una vez)</h2>
       <p class="sub">
-        Esta página <strong>no guarda tu llave en internet</strong>. Para activarla en tu iPhone,
-        abre en tu Mac el archivo <strong>Vincular iPhone Generador.command</strong> y escanea el
-        código QR con la cámara de tu iPhone, o pega tu llave privada abajo.
+        Esta página <strong>no guarda tu llave en internet</strong>. Escanea el QR desde tu Mac con
+        <strong>Vincular iPhone Generador.command</strong> o pega tu llave privada abajo.
       </p>
 
       <label for="keyInput">Llave privada (PEM o código de vinculación)</label>
-      <textarea id="keyInput" rows="3" class="mono" placeholder="Pega aquí tu llave privada o escanea el QR desde tu Mac..."></textarea>
+      <textarea id="keyInput" rows="3" class="mono" placeholder="Pega aquí tu llave privada..."></textarea>
 
-      <label for="setupPin">PIN opcional para proteger este generador en tu iPhone</label>
-      <input id="setupPin" type="password" inputmode="numeric" maxlength="8" placeholder="Opcional (ej. 4 dígitos) — déjalo vacío para entrar directo" />
+      <label for="setupPin">PIN opcional para proteger este generador</label>
+      <input id="setupPin" type="password" inputmode="numeric" maxlength="8" placeholder="Opcional (ej. 4 dígitos)" />
 
       <div id="setupErr" class="err hidden"></div>
 
@@ -202,84 +282,178 @@
       <button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button>
     </section>
 
-    <!-- VIEW 3: GENERATOR -->
-    <section id="viewGen" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
-      <div id="pwaTip" class="tip hidden">
-        <strong>¿La agregaste a tu pantalla de inicio?</strong> iOS separa la memoria de Safari y la de la app de inicio. Toca el botón de abajo, abre el ícono <strong>Licencias POS</strong> de tu inicio, pégala y guarda (solo una vez):
-        <button id="btnCopyKeyForPwa" type="button" class="btn btn-sec" style="margin-top:9px; padding:10px 12px; font-size:13px;">
-          📋 Copiar llave para App de Inicio
-        </button>
-      </div>
-
-      <form id="genForm" class="card">
-        <h2>Generar código de activación</h2>
-        <p class="sub">Puedes pegar directo el mensaje completo de WhatsApp del cliente y el ID se detecta solo.</p>
-
-        <label for="midInput">ID de Equipo del cliente *</label>
-        <input id="midInput" class="mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="MP-XXXX-XXXX-XXXX (o pega el WhatsApp)" required />
-
-        <label for="nameInput">Nombre del negocio / cliente</label>
-        <input id="nameInput" type="text" placeholder="Ej. Abarrotes La Estrella" />
-
-        <label>Vigencia de la licencia</label>
-        <div class="pills" id="validityPills">
-          <button type="button" class="pill active" data-val="permanente">Permanente</button>
-          <button type="button" class="pill" data-val="30d">30 días</button>
-          <button type="button" class="pill" data-val="365d">1 año</button>
-          <button type="button" class="pill" data-val="custom">Fecha</button>
+    <!-- VIEW 3: MAIN APP WITH TABS -->
+    <div id="viewApp" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- TAB 1: GENERAR -->
+      <section id="tabGenerate" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="pwaTip" class="tip hidden">
+          <strong>¿La agregaste a tu pantalla de inicio?</strong> iOS separa la memoria de Safari y la de la app de inicio. Toca el botón, abre tu ícono <strong>Licencias POS</strong>, pégala y guarda (solo una vez):
+          <button id="btnCopyKeyForPwa" type="button" class="btn btn-sec" style="margin-top:9px; padding:10px 12px; font-size:13px;">
+            📋 Copiar llave para App de Inicio
+          </button>
         </div>
 
-        <div id="customDateWrap" class="hidden" style="margin-top:10px;">
-          <label for="customDate">Fecha de vencimiento</label>
-          <input id="customDate" type="date" />
+        <form id="genForm" class="card">
+          <h2>Generar código de activación</h2>
+          <p class="sub">Pega el ID o el mensaje completo de WhatsApp del cliente y se detecta solo.</p>
+
+          <label for="midInput">ID de Equipo del cliente *</label>
+          <input id="midInput" class="mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="MP-XXXX-XXXX-XXXX (o pega el WhatsApp)" required />
+
+          <label for="nameInput">Nombre del negocio / cliente</label>
+          <input id="nameInput" type="text" placeholder="Ej. Abarrotes La Estrella" />
+
+          <label for="noteInput">Nota / Teléfono (opcional)</label>
+          <input id="noteInput" type="text" placeholder="Ej. Caja 01, tel. 351..." />
+
+          <label>Vigencia de la licencia</label>
+          <div class="pills" id="validityPills">
+            <button type="button" class="pill active" data-val="permanente">Permanente</button>
+            <button type="button" class="pill" data-val="30d">30 días</button>
+            <button type="button" class="pill" data-val="365d">1 año</button>
+            <button type="button" class="pill" data-val="custom">Fecha</button>
+          </div>
+
+          <div id="customDateWrap" class="hidden" style="margin-top:10px;">
+            <label for="customDate">Fecha de vencimiento</label>
+            <input id="customDate" type="date" />
+          </div>
+
+          <div id="genErr" class="err hidden"></div>
+
+          <button type="submit" class="btn btn-primary">⚡ Generar código de activación</button>
+        </form>
+
+        <div id="resultCard" class="card hidden">
+          <div class="meta">
+            <span>Equipo: <strong id="resMid"></strong></span>
+            <span>Vigencia: <strong id="resExp"></strong></span>
+          </div>
+          <div id="resCode" class="code-box"></div>
+          <div class="row2">
+            <button id="btnCopy" type="button" class="btn btn-sec">📋 Copiar código</button>
+            <button id="btnWa" type="button" class="btn btn-green">💬 Enviar WhatsApp</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: EQUIPOS REGISTRADOS -->
+      <section id="tabDevices" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="stats-row">
+          <div class="stat-box">
+            <div id="statTotal" class="stat-num">0</div>
+            <div class="stat-lbl">Equipos</div>
+          </div>
+          <div class="stat-box">
+            <div id="statPerm" class="stat-num" style="color:#86efac;">0</div>
+            <div class="stat-lbl">Permanentes</div>
+          </div>
+          <div class="stat-box">
+            <div id="statTimed" class="stat-num" style="color:#93c5fd;">0</div>
+            <div class="stat-lbl">Con vigencia</div>
+          </div>
         </div>
 
-        <div id="genErr" class="err hidden"></div>
-
-        <button type="submit" class="btn btn-primary">⚡ Generar código de activación</button>
-      </form>
-
-      <!-- RESULT CARD -->
-      <div id="resultCard" class="card hidden">
-        <div class="meta">
-          <span>Equipo: <strong id="resMid"></strong></span>
-          <span>Vigencia: <strong id="resExp"></strong></span>
+        <div class="card" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+          <input id="devSearch" type="search" placeholder="🔍 Buscar por negocio, ID de equipo o nota..." />
+          <div class="filter-pills" id="devFilters">
+            <button type="button" class="pill active" data-filter="all">Todos</button>
+            <button type="button" class="pill" data-filter="perm">Permanentes</button>
+            <button type="button" class="pill" data-filter="timed">Con vigencia</button>
+            <button type="button" class="pill" data-filter="expired">Vencidos</button>
+          </div>
         </div>
-        <div id="resCode" class="code-box"></div>
-        <div class="row2">
-          <button id="btnCopy" type="button" class="btn btn-sec">📋 Copiar código</button>
-          <button id="btnWa" type="button" class="btn btn-green">💬 Enviar WhatsApp</button>
-        </div>
-      </div>
 
-      <!-- LOCAL HISTORY -->
-      <div id="historyCard" class="card hidden">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-          <h2 style="margin:0; font-size:15px;">Licencias emitidas en este iPhone</h2>
-          <button id="btnClearHist" type="button" class="link-btn">Limpiar</button>
-        </div>
-        <div id="historyList"></div>
-      </div>
+        <div id="devicesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
 
-      <div class="footer-actions">
-        <button id="btnLockNow" type="button" class="link-btn hidden">🔒 Bloquear</button>
-        <button id="btnUnlink" type="button" class="link-btn danger">Desvincular llave de este dispositivo</button>
-      </div>
-    </section>
+      <!-- TAB 3: AJUSTES -->
+      <section id="tabSettings" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <h2>Seguridad y PIN</h2>
+          <p class="sub">Protege tu llave maestra con un PIN en este iPhone. Si lo dejas vacío, entras directo sin PIN.</p>
+          <label for="newPinInput">Nuevo PIN (4–8 dígitos, vacío para quitar PIN)</label>
+          <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Ej. 1234" />
+          <div class="row2">
+            <button id="btnSavePin" type="button" class="btn btn-primary" style="margin-top:0;">Guardar PIN</button>
+            <button id="btnLockNow" type="button" class="btn btn-sec hidden">🔒 Bloquear ahora</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Respaldo de equipos registrados</h2>
+          <p class="sub">Exporta tu lista de clientes y equipos en un archivo para no perder tu historial si cambias de iPhone.</p>
+          <div class="row2" style="margin-top:0;">
+            <button id="btnExportDevs" type="button" class="btn btn-sec">📤 Exportar</button>
+            <button id="btnImportDevs" type="button" class="btn btn-sec">📥 Importar</button>
+          </div>
+          <input id="importFile" type="file" accept="application/json" class="hidden" />
+        </div>
+
+        <div class="card">
+          <h2>Llave maestra en este dispositivo</h2>
+          <p class="sub">Tu llave privada solo existe en este iPhone y nunca se sube a ningún servidor.</p>
+          <button id="btnCopyKeySettings" type="button" class="btn btn-sec" style="margin-bottom:10px;">
+            📋 Copiar llave de vinculación
+          </button>
+          <button id="btnUnlink" type="button" class="btn btn-danger">
+            🗑️ Desvincular llave de este dispositivo
+          </button>
+        </div>
+      </section>
+    </div>
   </div>
 
-  <div id="toast" class="toast">Copiado</div>
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav id="tabBar" class="tabbar hidden">
+    <div class="tabbar-inner">
+      <button type="button" class="tab-btn active" data-tab="generate">
+        <span class="ico">⚡</span>
+        <span>Generar</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="devices">
+        <span class="ico">📱</span>
+        <span>Equipos</span>
+        <span id="tabDevBadge" class="tab-badge hidden">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="settings">
+        <span class="ico">⚙️</span>
+        <span>Ajustes</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- RENAME / EDIT DEVICE MODAL -->
+  <div id="editModal" class="modal-bg hidden">
+    <div class="modal-sheet">
+      <h3>Renombrar equipo</h3>
+      <p id="editModalMid" class="sub" style="margin-bottom:10px; font-family:ui-monospace,Menlo,monospace;"></p>
+      <label for="editDevName">Nombre del negocio / cliente</label>
+      <input id="editDevName" type="text" placeholder="Nombre del negocio" />
+      <label for="editDevNote">Nota / Teléfono (opcional)</label>
+      <input id="editDevNote" type="text" placeholder="Ej. Teléfono, sucursal..." />
+      <div class="row2" style="margin-top:16px;">
+        <button id="btnCancelEdit" type="button" class="btn btn-sec">Cancelar</button>
+        <button id="btnConfirmEdit" type="button" class="btn btn-primary" style="margin-top:0;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Listo</div>
 
   <script>
-    // Public Ed25519 key of MiPunto POS (safe to embed; used ONLY to verify the seller's imported private key matches!)
     const PUBLIC_KEY_SPKI_B64 = 'MCowBQYDK2VwAyEAPhPoMr6rs+OE/Elah7mN60NT/lvlILZLgCpf3uPV+Cc=';
     const STORAGE_KEY = 'mipunto_seller_key_v1';
-    const HISTORY_KEY = 'mipunto_seller_history_v1';
+    const DEVICES_KEY = 'mipunto_seller_devices_v2';
+    const LEGACY_HISTORY_KEY = 'mipunto_seller_history_v1';
 
-    let unlockedPrivateKey = null; // CryptoKey (Ed25519)
+    let unlockedPrivateKey = null;
     let unlockedRawKeyB64 = null;
     let selectedValidity = 'permanente';
     let lastGenerated = null;
+    let activeTab = 'generate';
+    let deviceFilter = 'all';
+    let editingDeviceId = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -324,40 +498,22 @@
       }
       let privKey;
       try {
-        privKey = await crypto.subtle.importKey(
-          'pkcs8',
-          pkcs8Bytes,
-          { name: 'Ed25519' },
-          false,
-          ['sign']
-        );
+        privKey = await crypto.subtle.importKey('pkcs8', pkcs8Bytes, { name: 'Ed25519' }, false, ['sign']);
       } catch {
-        throw new Error('Llave inválida o tu iOS es anterior a iOS 17 (requiere Ed25519 en Safari).');
+        throw new Error('Llave inválida o tu iOS es anterior a iOS 17.');
       }
       const pubKey = await crypto.subtle.importKey(
-        'spki',
-        b64ToBytes(PUBLIC_KEY_SPKI_B64),
-        { name: 'Ed25519' },
-        false,
-        ['verify']
+        'spki', b64ToBytes(PUBLIC_KEY_SPKI_B64), { name: 'Ed25519' }, false, ['verify']
       );
       const testData = new TextEncoder().encode('mipunto-key-check-v1');
       const sig = await crypto.subtle.sign('Ed25519', privKey, testData);
       const ok = await crypto.subtle.verify('Ed25519', pubKey, sig, testData);
-      if (!ok) {
-        throw new Error('Esta llave privada NO corresponde a MiPunto POS.');
-      }
+      if (!ok) throw new Error('Esta llave privada NO corresponde a MiPunto POS.');
       return privKey;
     }
 
     async function derivePinKey(pin, saltBytes) {
-      const base = await crypto.subtle.importKey(
-        'raw',
-        new TextEncoder().encode(pin),
-        'PBKDF2',
-        false,
-        ['deriveKey']
-      );
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
       return crypto.subtle.deriveKey(
         { name: 'PBKDF2', salt: saltBytes, iterations: 150000, hash: 'SHA-256' },
         base,
@@ -372,43 +528,268 @@
         const salt = crypto.getRandomValues(new Uint8Array(16));
         const iv = crypto.getRandomValues(new Uint8Array(12));
         const aesKey = await derivePinKey(pin.trim(), salt);
-        const enc = new Uint8Array(
-          await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, pkcs8Bytes)
-        );
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            encrypted: true,
-            salt: bytesToB64Url(salt),
-            iv: bytesToB64Url(iv),
-            data: bytesToB64Url(enc),
-          })
-        );
+        const enc = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, pkcs8Bytes));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          encrypted: true,
+          salt: bytesToB64Url(salt),
+          iv: bytesToB64Url(iv),
+          data: bytesToB64Url(enc),
+        }));
       } else {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            encrypted: false,
-            data: bytesToB64Url(pkcs8Bytes),
-          })
-        );
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          encrypted: false,
+          data: bytesToB64Url(pkcs8Bytes),
+        }));
       }
+    }
+
+    // --- DEVICES STORAGE & MIGRATION ---
+    function loadDevices() {
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(DEVICES_KEY) || '[]');
+      } catch {
+        list = [];
+      }
+      // Migrate legacy history once if present
+      const legacyRaw = localStorage.getItem(LEGACY_HISTORY_KEY);
+      if (legacyRaw) {
+        try {
+          const legacy = JSON.parse(legacyRaw);
+          if (Array.isArray(legacy) && legacy.length) {
+            const byMid = new Map(list.map((d) => [d.mid, d]));
+            for (const item of legacy) {
+              if (!item.mid || byMid.has(item.mid)) continue;
+              byMid.set(item.mid, {
+                id: 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                mid: item.mid,
+                name: item.name || 'Cliente MiPunto POS',
+                note: '',
+                exp: item.exp || null,
+                code: item.code,
+                updatedAt: item.at || new Date().toISOString(),
+              });
+            }
+            list = Array.from(byMid.values());
+            saveDevices(list);
+          }
+          localStorage.removeItem(LEGACY_HISTORY_KEY);
+        } catch {}
+      }
+      return list;
+    }
+
+    function saveDevices(list) {
+      localStorage.setItem(DEVICES_KEY, JSON.stringify(list));
+      updateDeviceBadge(list.length);
+    }
+
+    function upsertDevice({ mid, name, note, exp, code }) {
+      const list = loadDevices();
+      const idx = list.findIndex((d) => d.mid === mid);
+      const now = new Date().toISOString();
+      if (idx >= 0) {
+        list[idx] = {
+          ...list[idx],
+          name: name || list[idx].name,
+          note: note !== undefined && note !== '' ? note : (list[idx].note || ''),
+          exp,
+          code,
+          updatedAt: now,
+        };
+        const [moved] = list.splice(idx, 1);
+        list.unshift(moved);
+      } else {
+        list.unshift({
+          id: 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          mid,
+          name: name || 'Cliente MiPunto POS',
+          note: note || '',
+          exp,
+          code,
+          updatedAt: now,
+        });
+      }
+      saveDevices(list);
+    }
+
+    function updateDeviceBadge(count) {
+      const badge = $('tabDevBadge');
+      if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : String(count);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function isExpired(exp) {
+      if (!exp) return false;
+      return new Date().toISOString().slice(0, 10) > exp;
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function renderDevices() {
+      const all = loadDevices();
+      updateDeviceBadge(all.length);
+      $('statTotal').textContent = String(all.length);
+      $('statPerm').textContent = String(all.filter((d) => !d.exp).length);
+      $('statTimed').textContent = String(all.filter((d) => Boolean(d.exp)).length);
+
+      const q = ($('devSearch').value || '').trim().toLowerCase();
+      const filtered = all.filter((d) => {
+        if (deviceFilter === 'perm' && d.exp) return false;
+        if (deviceFilter === 'timed' && (!d.exp || isExpired(d.exp))) return false;
+        if (deviceFilter === 'expired' && !isExpired(d.exp)) return false;
+        if (!q) return true;
+        return (
+          (d.name || '').toLowerCase().includes(q) ||
+          (d.mid || '').toLowerCase().includes(q) ||
+          (d.note || '').toLowerCase().includes(q)
+        );
+      });
+
+      const wrap = $('devicesList');
+      wrap.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'card empty-state';
+        empty.textContent = all.length === 0
+          ? 'Aún no hay dispositivos registrados. Genera tu primer código en la pestaña Generar.'
+          : 'No se encontraron equipos con ese filtro.';
+        wrap.appendChild(empty);
+        return;
+      }
+
+      for (const dev of filtered) {
+        const card = document.createElement('div');
+        card.className = 'dev-card';
+
+        const expBadge = !dev.exp
+          ? '<span class="badge-perm">Permanente</span>'
+          : isExpired(dev.exp)
+            ? `<span class="badge-exp">Vencida ${dev.exp}</span>`
+            : `<span class="badge-active">Hasta ${dev.exp}</span>`;
+
+        const top = document.createElement('div');
+        top.className = 'dev-top';
+        top.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div class="dev-name"></div>
+            <div class="dev-mid"></div>
+            ${dev.note ? '<div class="dev-note"></div>' : ''}
+            <div class="dev-date">Actualizado: ${formatShortDate(dev.updatedAt)}</div>
+          </div>
+          <div>${expBadge}</div>
+        `;
+        top.querySelector('.dev-name').textContent = dev.name || 'Cliente MiPunto POS';
+        top.querySelector('.dev-mid').textContent = dev.mid;
+        if (dev.note) top.querySelector('.dev-note').textContent = dev.note;
+
+        const acts = document.createElement('div');
+        acts.className = 'dev-actions';
+
+        const mkBtn = (ico, lbl, cls, fn) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'act-btn ' + cls;
+          b.innerHTML = `<span style="font-size:15px;">${ico}</span><span>${lbl}</span>`;
+          b.onclick = fn;
+          return b;
+        };
+
+        acts.appendChild(mkBtn('📋', 'Copiar', '', async () => {
+          await copyText(dev.code);
+          showToast('Código copiado');
+        }));
+
+        acts.appendChild(mkBtn('💬', 'WhatsApp', 'wa', () => {
+          sendWhatsApp(dev);
+        }));
+
+        acts.appendChild(mkBtn('✏️', 'Nombre', '', () => {
+          openEditModal(dev);
+        }));
+
+        acts.appendChild(mkBtn('🔄', 'Renovar', '', () => {
+          $('midInput').value = dev.mid;
+          $('nameInput').value = dev.name || '';
+          $('noteInput').value = dev.note || '';
+          switchTab('generate');
+          showToast('Listo para renovar ' + dev.mid);
+        }));
+
+        acts.appendChild(mkBtn('🗑️', 'Borrar', 'del', () => {
+          if (!confirm(`¿Eliminar "${dev.name}" (${dev.mid}) de tu lista de equipos registrados?`)) return;
+          const next = loadDevices().filter((x) => x.id !== dev.id);
+          saveDevices(next);
+          renderDevices();
+          showToast('Equipo eliminado de la lista');
+        }));
+
+        card.appendChild(top);
+        card.appendChild(acts);
+        wrap.appendChild(card);
+      }
+    }
+
+    function openEditModal(dev) {
+      editingDeviceId = dev.id;
+      $('editModalMid').textContent = dev.mid;
+      $('editDevName').value = dev.name || '';
+      $('editDevNote').value = dev.note || '';
+      $('editModal').classList.remove('hidden');
+      setTimeout(() => $('editDevName').focus(), 50);
+    }
+
+    function closeEditModal() {
+      editingDeviceId = null;
+      $('editModal').classList.add('hidden');
+    }
+
+    function sendWhatsApp(item) {
+      const msg =
+        `¡Hola! Aquí tienes tu código de activación de *MiPunto POS* para el equipo *${item.mid}*:\n\n` +
+        `${item.code}\n\n` +
+        `Solo cópialo completo y pégalo en la pantalla de activación de MiPunto POS.`;
+      window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      $('tabGenerate').classList.toggle('hidden', tab !== 'generate');
+      $('tabDevices').classList.toggle('hidden', tab !== 'devices');
+      $('tabSettings').classList.toggle('hidden', tab !== 'settings');
+      for (const b of document.querySelectorAll('#tabBar .tab-btn')) {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      }
+      if (tab === 'devices') renderDevices();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function setView(mode) {
       $('viewSetup').classList.toggle('hidden', mode !== 'setup');
       $('viewUnlock').classList.toggle('hidden', mode !== 'unlock');
-      $('viewGen').classList.toggle('hidden', mode !== 'gen');
+      $('viewApp').classList.toggle('hidden', mode !== 'gen');
+      $('tabBar').classList.toggle('hidden', mode !== 'gen');
       const pill = $('statusPill');
       if (mode === 'gen') {
-        pill.textContent = 'iPhone vinculado ✓';
+        pill.textContent = 'Vinculado ✓';
         pill.classList.remove('locked');
         const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
         const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
         $('pwaTip').classList.toggle('hidden', isStandalone || !isIos);
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         $('btnLockNow').classList.toggle('hidden', !stored.encrypted);
-        renderHistory();
+        updateDeviceBadge(loadDevices().length);
+        switchTab(activeTab);
       } else if (mode === 'unlock') {
         pill.textContent = 'Bloqueado (PIN)';
         pill.classList.add('locked');
@@ -421,53 +802,7 @@
     function normalizeMachineId(raw) {
       const str = String(raw || '').toUpperCase();
       const match = str.match(/MP-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/);
-      if (match) return match[0];
-      return str.trim();
-    }
-
-    function loadHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-      } catch {
-        return [];
-      }
-    }
-
-    function renderHistory() {
-      const list = loadHistory();
-      const card = $('historyCard');
-      const wrap = $('historyList');
-      if (!list.length) {
-        card.classList.add('hidden');
-        return;
-      }
-      card.classList.remove('hidden');
-      wrap.innerHTML = '';
-      for (const item of list.slice(0, 20)) {
-        const div = document.createElement('div');
-        div.className = 'hist-item';
-        const left = document.createElement('div');
-        left.style.minWidth = '0';
-        const n = document.createElement('div');
-        n.className = 'hist-name';
-        n.textContent = item.name || 'Cliente MiPunto POS';
-        const s = document.createElement('div');
-        s.className = 'hist-sub';
-        s.textContent = `${item.mid} · ${item.exp ? 'Hasta ' + item.exp : 'Permanente'}`;
-        left.appendChild(n);
-        left.appendChild(s);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mini-btn';
-        btn.textContent = 'Copiar';
-        btn.onclick = async () => {
-          await copyText(item.code);
-          showToast('Código copiado');
-        };
-        div.appendChild(left);
-        div.appendChild(btn);
-        wrap.appendChild(div);
-      }
+      return match ? match[0] : str.trim();
     }
 
     async function copyText(text) {
@@ -483,7 +818,24 @@
       }
     }
 
-    // Event Listeners
+    // --- EVENT LISTENERS ---
+    $('tabBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    $('devFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      deviceFilter = btn.dataset.filter;
+      for (const b of document.querySelectorAll('#devFilters .pill')) {
+        b.classList.toggle('active', b === btn);
+      }
+      renderDevices();
+    });
+
+    $('devSearch').addEventListener('input', renderDevices);
+
     $('midInput').addEventListener('input', (e) => {
       const val = e.target.value;
       const match = val.toUpperCase().match(/MP-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/);
@@ -528,11 +880,7 @@
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         const aesKey = await derivePinKey($('unlockPin').value.trim(), b64ToBytes(stored.salt));
         const dec = new Uint8Array(
-          await crypto.subtle.decrypt(
-            { name: 'AES-GCM', iv: b64ToBytes(stored.iv) },
-            aesKey,
-            b64ToBytes(stored.data)
-          )
+          await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(stored.iv) }, aesKey, b64ToBytes(stored.data))
         );
         unlockedPrivateKey = await importAndVerifyPrivateKey(dec);
         unlockedRawKeyB64 = bytesToB64Url(dec);
@@ -551,10 +899,9 @@
       try {
         if (!unlockedPrivateKey) throw new Error('Sesión bloqueada.');
         const mid = normalizeMachineId($('midInput').value);
-        if (!mid || mid.length < 3) {
-          throw new Error('Ingresa un ID de Equipo válido (ej. MP-81BE-EDE1-5B36).');
-        }
+        if (!mid || mid.length < 3) throw new Error('Ingresa un ID de Equipo válido (ej. MP-81BE-EDE1-5B36).');
         const name = $('nameInput').value.trim() || 'Cliente MiPunto POS';
+        const note = $('noteInput').value.trim();
         const iat = new Date().toISOString().slice(0, 10);
         let exp = null;
         if (selectedValidity === '30d') {
@@ -569,31 +916,32 @@
         }
 
         const payload = { v: 1, mid, name, exp, iat };
-        const payloadBytes = new TextEncoder().encode(JSON.stringify(payload));
-        const payloadB64 = bytesToB64Url(payloadBytes);
-        const sigBuf = await crypto.subtle.sign(
-          'Ed25519',
-          unlockedPrivateKey,
-          new TextEncoder().encode(payloadB64)
-        );
-        const sigB64 = bytesToB64Url(new Uint8Array(sigBuf));
-        const code = `MPOS-${payloadB64}.${sigB64}`;
+        const payloadB64 = bytesToB64Url(new TextEncoder().encode(JSON.stringify(payload)));
+        const sigBuf = await crypto.subtle.sign('Ed25519', unlockedPrivateKey, new TextEncoder().encode(payloadB64));
+        const code = `MPOS-${payloadB64}.${bytesToB64Url(new Uint8Array(sigBuf))}`;
 
-        lastGenerated = { mid, name, exp, code };
+        lastGenerated = { mid, name, note, exp, code };
         $('resMid').textContent = mid;
         $('resExp').textContent = exp ? `Hasta ${exp}` : 'Permanente';
         $('resCode').textContent = code;
         $('resultCard').classList.remove('hidden');
 
-        const hist = loadHistory();
-        hist.unshift({ mid, name, exp, code, at: new Date().toISOString() });
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 50)));
-        renderHistory();
-        showToast('Código generado ✓');
+        upsertDevice({ mid, name, note, exp, code });
+        showToast('Código generado y guardado en Equipos ✓');
       } catch (err) {
         errEl.textContent = err.message || 'Error al generar el código.';
         errEl.classList.remove('hidden');
       }
+    });
+
+    $('btnCopy').addEventListener('click', async () => {
+      if (!lastGenerated) return;
+      await copyText(lastGenerated.code);
+      showToast('Código copiado');
+    });
+
+    $('btnWa').addEventListener('click', () => {
+      if (lastGenerated) sendWhatsApp(lastGenerated);
     });
 
     $('btnCopyKeyForPwa').addEventListener('click', async () => {
@@ -602,47 +950,100 @@
       showToast('Llave copiada — pégala en la App de Inicio');
     });
 
-    $('btnCopy').addEventListener('click', async () => {
-      if (!lastGenerated) return;
-      await copyText(lastGenerated.code);
-      showToast('Código copiado al portapapeles');
+    $('btnCopyKeySettings').addEventListener('click', async () => {
+      if (!unlockedRawKeyB64) return;
+      await copyText(unlockedRawKeyB64);
+      showToast('Llave de vinculación copiada');
     });
 
-    $('btnWa').addEventListener('click', () => {
-      if (!lastGenerated) return;
-      const msg =
-        `¡Hola! Aquí tienes tu código de activación de *MiPunto POS* para el equipo *${lastGenerated.mid}*:\n\n` +
-        `${lastGenerated.code}\n\n` +
-        `Solo cópialo completo y pégalo en la pantalla de activación de MiPunto POS.`;
-      window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    });
-
-    $('btnClearHist').addEventListener('click', () => {
-      if (!confirm('¿Borrar el historial de códigos emitidos en este iPhone?')) return;
-      localStorage.removeItem(HISTORY_KEY);
-      renderHistory();
+    $('btnSavePin').addEventListener('click', async () => {
+      if (!unlockedRawKeyB64) return;
+      const pin = $('newPinInput').value.trim();
+      if (pin && pin.length < 4) {
+        showToast('Usa al menos 4 dígitos o déjalo vacío');
+        return;
+      }
+      await saveStoredKey(b64ToBytes(unlockedRawKeyB64), pin);
+      $('newPinInput').value = '';
+      $('btnLockNow').classList.toggle('hidden', !pin);
+      showToast(pin ? 'PIN guardado correctamente 🔒' : 'PIN desactivado');
     });
 
     $('btnLockNow').addEventListener('click', () => {
       unlockedPrivateKey = null;
+      unlockedRawKeyB64 = null;
       setView('unlock');
     });
 
-    $('btnUnlink').addEventListener('click', () => {
-      if (!confirm('¿Eliminar la llave privada guardada en este iPhone? Tendrás que escanear el QR desde tu Mac para volver a vincularlo.')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      unlockedPrivateKey = null;
-      $('resultCard').classList.add('hidden');
-      setView('setup');
-      showToast('Llave eliminada de este dispositivo');
+    $('btnExportDevs').addEventListener('click', () => {
+      const list = loadDevices();
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MiPuntoPOS-equipos-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo exportado');
     });
 
-    // Startup: check URL fragment #k=... (never sent to server!) or localStorage
+    $('btnImportDevs').addEventListener('click', () => $('importFile').click());
+    $('importFile').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          if (!Array.isArray(imported)) throw new Error('Archivo inválido');
+          const cur = loadDevices();
+          const map = new Map(cur.map((d) => [d.mid, d]));
+          for (const item of imported) {
+            if (item && item.mid && item.code) map.set(item.mid, item);
+          }
+          saveDevices(Array.from(map.values()));
+          showToast('Equipos importados correctamente ✓');
+        } catch {
+          showToast('No se pudo leer el archivo JSON');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    $('btnUnlink').addEventListener('click', () => {
+      if (!confirm('¿Eliminar la llave privada guardada en este iPhone?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      unlockedPrivateKey = null;
+      unlockedRawKeyB64 = null;
+      $('resultCard').classList.add('hidden');
+      setView('setup');
+      showToast('Llave eliminada');
+    });
+
+    $('btnCancelEdit').addEventListener('click', closeEditModal);
+    $('editModal').addEventListener('click', (e) => {
+      if (e.target === $('editModal')) closeEditModal();
+    });
+    $('btnConfirmEdit').addEventListener('click', () => {
+      if (!editingDeviceId) return;
+      const list = loadDevices();
+      const dev = list.find((d) => d.id === editingDeviceId);
+      if (dev) {
+        dev.name = $('editDevName').value.trim() || 'Cliente MiPunto POS';
+        dev.note = $('editDevNote').value.trim();
+        saveDevices(list);
+        renderDevices();
+        showToast('Equipo actualizado ✓');
+      }
+      closeEditModal();
+    });
+
+    // Startup
     (async function init() {
       try {
         if (location.hash && location.hash.startsWith('#k=')) {
           const rawKey = decodeURIComponent(location.hash.slice(3));
-          // Wipe hash from URL immediately so it never stays in Safari history
           history.replaceState(null, '', location.pathname);
           const pkcs8 = extractPkcs8Bytes(rawKey);
           unlockedPrivateKey = await importAndVerifyPrivateKey(pkcs8);
