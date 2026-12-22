@@ -39,10 +39,10 @@
     "notes": "Servidor oficial de actualizaciones migrado a criisto12.github.io, opción Reiniciar día en Panel Parental (sin afectar racha), máximo 2 intentos con -3.5 min al 2.º error y apartado de Respuestas y estadísticas."
   },
   "mipunto_pos": {
-    "version": "1.0.2",
-    "build": 3,
+    "version": "1.0.3",
+    "build": 4,
     "download_url_mac": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-macOS.dmg",
     "download_url_windows": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-Windows-Setup.exe",
-    "notes": "Se agregaron botones directos de contacto y soporte FixHub (WhatsApp con ID de Equipo prellenado, llamada directa y portal web) en la pantalla de activación."
+    "notes": "Aviso automático de nuevas actualizaciones (con opción Omitir), Configuración rediseñada en 4 pestañas, renovación de licencia desde Configuración, activar/desactivar formas de pago, impresión térmica directa sin preguntar y tickets largos completos, corrección de licencia al guardar configuración y soporte técnico FixHub."
   }
 }
