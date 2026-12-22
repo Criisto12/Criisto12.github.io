@@ -241,7 +241,7 @@
     .act-btn.del { border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
     .empty-state { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 13.5px; }
 
-    /* iOS Floating Frosted-Glass Capsule Tab Bar */
+    /* iOS Floating Liquid-Glass Capsule Tab Bar */
     .tabbar-wrap {
       position: fixed;
       left: 0; right: 0;
@@ -259,37 +259,56 @@
       max-width: 340px;
       padding: 5px;
       border-radius: 999px;
-      background: rgba(15, 24, 42, 0.68);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(15, 23, 42, 0.26) 100%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.08);
+      backdrop-filter: blur(28px) saturate(210%) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        0 16px 40px rgba(0, 0, 0, 0.42),
+        0 2px 10px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.36),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+      touch-action: pan-y;
+    }
+    .tabbar-capsule.dragging {
+      transform: scale(1.025);
     }
     .tab-indicator {
       position: absolute;
       top: 5px; left: 5px; bottom: 5px;
       width: calc((100% - 10px) / 3);
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.24);
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(147, 197, 253, 0.14) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.52),
+        inset 0 -1px 1px rgba(59, 130, 246, 0.18);
+      transition: transform 0.38s cubic-bezier(0.28, 0.9, 0.32, 1.06), box-shadow 0.25s;
       pointer-events: none;
+      will-change: transform;
+    }
+    .tab-indicator.dragging {
+      transition: none;
+      box-shadow:
+        0 6px 22px rgba(59, 130, 246, 0.24),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 1px rgba(96, 165, 250, 0.28);
     }
     .tab-btn {
       position: relative; z-index: 1;
-      background: transparent; border: none; color: #94a3b8;
+      background: transparent; border: none; color: rgba(226, 232, 240, 0.68);
       padding: 7px 6px; border-radius: 999px; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      font-size: 10.5px; font-weight: 700; transition: color .2s;
+      font-size: 10.5px; font-weight: 700;
+      transition: color 0.22s, transform 0.22s;
     }
-    .tab-btn svg { width: 19px; height: 19px; stroke-width: 1.9; }
+    .tab-btn svg { width: 19px; height: 19px; stroke-width: 1.9; transition: transform 0.22s, color 0.22s; }
     .tab-btn.active { color: #ffffff; }
-    .tab-btn.active svg { color: #60a5fa; }
+    .tab-btn.active svg { color: #93c5fd; transform: scale(1.06); }
     .tab-badge {
       position: absolute; top: 3px; right: calc(50% - 22px);
       min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
@@ -1139,15 +1158,23 @@
       window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     }
 
+    function highlightTabButton(idx) {
+      for (const b of document.querySelectorAll('#tabBar .tab-btn')) {
+        b.classList.toggle('active', Number(b.dataset.tab) === idx);
+      }
+    }
+
     function switchTab(idx) {
       activeTabIndex = Math.max(0, Math.min(2, Number(idx) || 0));
       const track = $('pagesTrack');
+      const indicator = $('tabIndicator');
+      const capsule = document.querySelector('#tabBar .tabbar-capsule');
       track.classList.remove('dragging');
+      indicator.classList.remove('dragging');
+      if (capsule) capsule.classList.remove('dragging');
       track.style.transform = `translate3d(-${activeTabIndex * 33.333333}%, 0, 0)`;
-      $('tabIndicator').style.transform = `translateX(${activeTabIndex * 100}%)`;
-      for (const b of document.querySelectorAll('#tabBar .tab-btn')) {
-        b.classList.toggle('active', Number(b.dataset.tab) === activeTabIndex);
-      }
+      indicator.style.transform = `translate3d(${activeTabIndex * 100}%, 0, 0)`;
+      highlightTabButton(activeTabIndex);
       if (activeTabIndex === 1) {
         renderDevices();
         pullFromGist(true);
@@ -1155,11 +1182,22 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Touch swipe gesture across pages (smooth iOS feel)
+    // Touch swipe gesture across pages + synchronized Liquid-Glass capsule animation
     (function setupSwipe() {
       const vp = $('viewApp');
       const track = $('pagesTrack');
+      const indicator = $('tabIndicator');
+      const capsule = document.querySelector('#tabBar .tabbar-capsule');
       let startX = 0, startY = 0, dx = 0, lockedAxis = null, dragging = false;
+
+      function applyDragProgress(progress) {
+        const floatTab = activeTabIndex + progress;
+        const clamped = Math.max(-0.14, Math.min(2.14, floatTab));
+        const stretch = 1 + Math.min(0.14, Math.abs(progress) * 0.24);
+        const squish = 1 - Math.min(0.05, Math.abs(progress) * 0.08);
+        indicator.style.transform = `translate3d(${clamped * 100}%, 0, 0) scaleX(${stretch}) scaleY(${squish})`;
+        highlightTabButton(Math.round(Math.max(0, Math.min(2, floatTab))));
+      }
 
       vp.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
@@ -1182,7 +1220,11 @@
         if (!lockedAxis) {
           if (Math.abs(diffX) < 10 && Math.abs(diffY) < 10) return;
           lockedAxis = Math.abs(diffX) > Math.abs(diffY) * 1.15 ? 'x' : 'y';
-          if (lockedAxis === 'x') track.classList.add('dragging');
+          if (lockedAxis === 'x') {
+            track.classList.add('dragging');
+            indicator.classList.add('dragging');
+            if (capsule) capsule.classList.add('dragging');
+          }
         }
         if (lockedAxis !== 'x') return;
 
@@ -1192,11 +1234,13 @@
           effectiveDx = diffX * 0.25;
         }
         dx = effectiveDx;
-        const basePx = -activeTabIndex * vp.clientWidth;
+        const w = Math.max(1, vp.clientWidth);
+        const basePx = -activeTabIndex * w;
         track.style.transform = `translate3d(${basePx + effectiveDx}px, 0, 0)`;
+        applyDragProgress(-effectiveDx / w);
       }, { passive: true });
 
-      vp.addEventListener('touchend', () => {
+      function finishPageSwipe() {
         if (!dragging) return;
         dragging = false;
         if (lockedAxis === 'x') {
@@ -1210,7 +1254,53 @@
           }
         }
         lockedAxis = null;
-      }, { passive: true });
+      }
+
+      vp.addEventListener('touchend', finishPageSwipe, { passive: true });
+      vp.addEventListener('touchcancel', finishPageSwipe, { passive: true });
+
+      // Direct liquid drag on the iOS capsule bar itself
+      if (capsule) {
+        let capDragging = false, capMoved = false, capStartX = 0, capTargetIdx = 0;
+        capsule.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          capDragging = true;
+          capMoved = false;
+          capStartX = e.touches[0].clientX;
+          capTargetIdx = activeTabIndex;
+        }, { passive: true });
+
+        capsule.addEventListener('touchmove', (e) => {
+          if (!capDragging || e.touches.length !== 1) return;
+          const x = e.touches[0].clientX;
+          if (!capMoved && Math.abs(x - capStartX) < 8) return;
+          if (!capMoved) {
+            capMoved = true;
+            track.classList.add('dragging');
+            indicator.classList.add('dragging');
+            capsule.classList.add('dragging');
+          }
+          const rect = capsule.getBoundingClientRect();
+          const rel = (x - rect.left - 5) / Math.max(1, rect.width - 10);
+          const floatTab = Math.max(0, Math.min(2, rel * 3 - 0.5));
+          capTargetIdx = Math.round(floatTab);
+          const w = Math.max(1, vp.clientWidth);
+          track.style.transform = `translate3d(${-floatTab * w}px, 0, 0)`;
+          indicator.style.transform = `translate3d(${floatTab * 100}%, 0, 0) scaleX(1.08) scaleY(0.96)`;
+          highlightTabButton(capTargetIdx);
+        }, { passive: true });
+
+        function finishCapDrag() {
+          if (!capDragging) return;
+          capDragging = false;
+          if (capMoved) {
+            switchTab(capTargetIdx);
+          }
+          capMoved = false;
+        }
+        capsule.addEventListener('touchend', finishCapDrag, { passive: true });
+        capsule.addEventListener('touchcancel', finishCapDrag, { passive: true });
+      }
     })();
 
     function setView(mode) {
