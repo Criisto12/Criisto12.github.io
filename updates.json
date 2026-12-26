@@ -21,10 +21,10 @@
     "notes": "Soporte universal mejorado para Kyocera, HP, Brother, Canon, Epson, Ricoh y Xerox: cliente nativo Windows WIA (red y USB) + puertos Kyocera eSCL/WSD (9090/9091/9095) y WS-Discovery wsdp:Device."
   },
   "calculadora_plus": {
-    "version": "1.0.6",
-    "build": 7,
+    "version": "1.0.10",
+    "build": 11,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-macOS.zip",
-    "notes": "Exportación y restauración de respaldos en segundo plano con barra de progreso, reapertura corregida desde el Dock, pausa/reproducción al hacer clic en cualquier parte del video (estilo YouTube) y corrección de pantalla completa con tecla Esc."
+    "notes": "Actualizador automático dentro de la app con barra de progreso y reinicio automático, salto de ±5 segundos con flechas en videos, pausa al tocar el video y mejoras en respaldos y pantalla completa."
   },
   "clipvault_pro": {
     "version": "1.0.0",
