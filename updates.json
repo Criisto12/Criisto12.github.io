@@ -21,10 +21,10 @@
     "notes": "Soporte universal mejorado para Kyocera, HP, Brother, Canon, Epson, Ricoh y Xerox: cliente nativo Windows WIA (red y USB) + puertos Kyocera eSCL/WSD (9090/9091/9095) y WS-Discovery wsdp:Device."
   },
   "calculadora_plus": {
-    "version": "1.0.5",
-    "build": 6,
+    "version": "1.0.6",
+    "build": 7,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-macOS.zip",
-    "notes": "Nueva ventana dedicada para restaurar respaldos (.vaultbackup) directamente desde Descargas o arrastrando desde cualquier carpeta."
+    "notes": "Exportación y restauración de respaldos en segundo plano con barra de progreso, reapertura corregida desde el Dock, pausa/reproducción al hacer clic en cualquier parte del video (estilo YouTube) y corrección de pantalla completa con tecla Esc."
   },
   "clipvault_pro": {
     "version": "1.0.0",
@@ -43,6 +43,6 @@
     "build": 5,
     "download_url_mac": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-macOS.dmg",
     "download_url_windows": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/MiPuntoPOS-Windows-Setup.exe",
-    "notes": "Nuevo Descuento Automático por Cantidad activable desde Configuración → Caja y Usuarios (elige desde cuántas piezas/kg y qué % de descuento aplicar automáticamente en caja), además de todas las mejoras de aviso de actualizaciones, impresión térmica directa y soporte FixHub."
+    "notes": "Nuevo Descuento Automático por Cantidad activable desde Configuración → Caja y Usuarios (elige desde cuántas piezas/kg y qué % de descuento activar automáticamente en caja), además de todas las mejoras de aviso de actualizaciones, impresión térmica directa y soporte FixHub."
   }
 }
