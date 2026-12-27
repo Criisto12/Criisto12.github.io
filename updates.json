@@ -33,10 +33,10 @@
     "notes": "Lanzamiento inicial de ClipVault Pro para macOS: historial ultrarrápido 100% local, memorias directas sin abrir ventana (⌃⌥1–9), cola de pegado secuencial, plantillas rápidas con variables, OCR local y bóveda privada AES-256 con Touch ID."
   },
   "llave_educativa": {
-    "version": "1.2.6",
-    "build": 29,
+    "version": "1.2.7",
+    "build": 30,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/LlaveEducativa-Android.apk",
-    "notes": "+975 nuevas preguntas verificadas para 8 y 9 años: +135 actividades en Español, Inglés, Historia, Geografía y Ciencias, +30 cuentos nuevos con 300 preguntas en Lectura y validación estricta de tildes."
+    "notes": "Bloques dinámicos por edad (3-5, 6-7, 8-9, 10-11 y 12-13 años) con nuevos diseños 3D, +6,896 nuevos reactivos y 110 cuentos/lecturas verificadas, voz en inglés mejorada y sin bloque de Lectura en 3-5 años."
   },
   "mipunto_pos": {
     "version": "1.0.4",
