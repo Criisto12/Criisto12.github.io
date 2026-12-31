@@ -21,10 +21,10 @@
     "notes": "Soporte universal mejorado para Kyocera, HP, Brother, Canon, Epson, Ricoh y Xerox: cliente nativo Windows WIA (red y USB) + puertos Kyocera eSCL/WSD (9090/9091/9095) y WS-Discovery wsdp:Device."
   },
   "calculadora_plus": {
-    "version": "1.0.15",
-    "build": 16,
+    "version": "1.0.21",
+    "build": 22,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-macOS.zip",
-    "notes": "Actualizador 100% interno en macOS (descarga directa con barra de progreso, soporte nativo para .zip y .dmg sin cuarentena y sin abrir navegador), botón Eliminar bóveda permanentemente y corrección del segundo espacio."
+    "notes": "Nuevo importador directo (arrastrar y soltar, archivos recientes de Descargas y pegar con ⌘V), bandeja de importación independiente y discreta por espacio con apertura directa dentro de la carpeta en Finder."
   },
   "clipvault_pro": {
     "version": "1.0.0",
