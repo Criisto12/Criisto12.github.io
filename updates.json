@@ -21,10 +21,10 @@
     "notes": "Soporte universal mejorado para Kyocera, HP, Brother, Canon, Epson, Ricoh y Xerox: cliente nativo Windows WIA (red y USB) + puertos Kyocera eSCL/WSD (9090/9091/9095) y WS-Discovery wsdp:Device."
   },
   "calculadora_plus": {
-    "version": "1.0.22",
-    "build": 23,
+    "version": "1.0.23",
+    "build": 24,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-macOS.zip",
-    "notes": "Nueva exportación e importación de carpetas o archivos seleccionados en paquetes cifrados (.vaultpack) que se fusionan sin tocar tu bóveda actual, importador directo y bandeja discreta por espacio."
+    "notes": "Gran mejora de fluidez en bóvedas con muchos archivos: miniaturas cifradas en AES-256-GCM en segundo plano, carga asíncrona por mosaico y caché optimizado en RAM, además de exportación e importación de paquetes cifrados (.vaultpack)."
   },
   "calculadora_plus_windows": {
     "version": "1.0.22",
