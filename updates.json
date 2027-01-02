@@ -33,10 +33,10 @@
     "notes": "Paquetes cifrados portátiles (.vaultpack) 100% compatibles con macOS, respaldos .vaultbackup por streaming con barra de progreso, reproductor de video mejorado, actualizador interno sin navegador, guía inicial, eliminar bóveda, segundo espacio mejorado, importador directo y bandeja discreta por espacio."
   },
   "calculadora_plus_android": {
-    "version": "1.0.1",
-    "build": 2,
+    "version": "1.0.2",
+    "build": 3,
     "download_url": "https://github.com/Criisto12/Criisto12.github.io/releases/latest/download/CalculadoraPlus-Android.apk",
-    "notes": "Lanzamiento nativo para Android (Kotlin + Jetpack Compose): bóveda cifrada AES-256-GCM (PBKDF2 210,000 iteraciones) 100% compatible con macOS y Windows (.vaultbackup y .vaultpack), biometría nativa con Android Keystore, FLAG_SECURE, miniaturas cifradas con corrección EXIF y optimización para 2–3 GB RAM."
+    "notes": "Rediseño completo en dos bloques: calculadora externa discreta estilo iOS con botones circulares y bóveda interna moderna personalizable con 3 modos (Claro, Oscuro, Sistema), 7 colores de líneas/acentos, 5 tonos base y 5 patrones vectoriales de fondo (Circuito, Malla tech, Ondas, Puntos y Liso)."
   },
   "clipvault_pro": {
     "version": "1.0.0",
